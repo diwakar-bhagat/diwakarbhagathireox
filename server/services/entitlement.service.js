@@ -1,0 +1,74 @@
+// Single source of truth for what a user may start and what a purchase grants.
+// Pure functions: controllers load the user, call these, and persist `update`.
+
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
+
+export const PASSES = {
+  day: { amount: 99, durationMs: DAY_MS, label: "Day pass" },
+  week: { amount: 499, durationMs: 7 * DAY_MS, label: "Week pass" },
+  month: { amount: 999, durationMs: 30 * DAY_MS, label: "Month pass" },
+};
+
+export const FREE_INTERVIEWS_ON_SIGNUP = 2;
+export const DAILY_INTERVIEW_CAP = 10;
+export const LEGACY_CREDITS_PER_INTERVIEW = 50;
+
+export class EntitlementError extends Error {
+  constructor(code) {
+    super(code);
+    this.name = "EntitlementError";
+    this.code = code;
+  }
+}
+
+const hasStoredFreeCount = (user) => typeof user?.freeInterviewsLeft === "number";
+
+// Users created before passes have only credits; convert those once.
+export function freeInterviewsLeft(user) {
+  if (hasStoredFreeCount(user)) return user.freeInterviewsLeft;
+  return Math.floor((Number(user?.credits) || 0) / LEGACY_CREDITS_PER_INTERVIEW);
+}
+
+export function hasActivePass(user, now) {
+  return Boolean(user?.passExpiresAt) && new Date(user.passExpiresAt).getTime() > now.getTime();
+}
+
+export function describeEntitlement(user, now, startedLast24h) {
+  const onPass = hasActivePass(user, now);
+  const free = freeInterviewsLeft(user);
+  const dailyRemaining = onPass ? Math.max(0, DAILY_INTERVIEW_CAP - startedLast24h) : null;
+
+  let reason = null;
+  if (onPass && dailyRemaining === 0) reason = "DAILY_CAP";
+  if (!onPass && free <= 0) reason = "NO_ENTITLEMENT";
+
+  return {
+    passType: onPass ? user.passType : null,
+    passExpiresAt: onPass ? new Date(user.passExpiresAt) : null,
+    freeInterviewsLeft: free,
+    dailyRemaining,
+    canStart: reason === null,
+    reason,
+  };
+}
+
+export function consumeInterview(user, now, startedLast24h) {
+  const { canStart, reason, passType, freeInterviewsLeft: free } = describeEntitlement(user, now, startedLast24h);
+  if (!canStart) throw new EntitlementError(reason);
+
+  if (passType) {
+    return { source: "pass", update: hasStoredFreeCount(user) ? {} : { freeInterviewsLeft: free } };
+  }
+  return { source: "free", update: { freeInterviewsLeft: free - 1 } };
+}
+
+export function grantPass(passType, now) {
+  const pass = PASSES[passType];
+  if (!pass) throw new Error(`Unknown pass type: ${passType}`);
+  return { passType, passExpiresAt: new Date(now.getTime() + pass.durationMs) };
+}
+
+export function listPlans() {
+  return Object.entries(PASSES).map(([id, p]) => ({ id, label: p.label, amount: p.amount, durationMs: p.durationMs }));
+}
