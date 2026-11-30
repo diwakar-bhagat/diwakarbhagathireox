@@ -74,7 +74,7 @@ export default function OXbot() {
         dispatch(
             setContext({
                 route: location.pathname,
-                tier: userData?.credits > 0 ? "Pro" : "Free",
+                tier: userData?.entitlement?.passType ? "Pass" : "Free",
             })
         );
     }, [location.pathname, userData, dispatch]);

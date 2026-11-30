@@ -13,7 +13,7 @@ const statusMeta = {
   },
   success: {
     title: "Transaction verified",
-    subtitle: "Applying credits to your account",
+    subtitle: "Activating your pass",
     accent: "text-[#8B5CF6]",
     border: "border-[#5100FF]/30",
   },

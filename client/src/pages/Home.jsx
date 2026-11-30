@@ -111,8 +111,8 @@ function Home() {
     },
     {
       img: creditImg,
-      title: "Credits System",
-      desc: "Unlock premium interview sessions easily."
+      title: "Passes",
+      desc: "2 free interviews, then a Day, Week or Month pass."
     }
   ];
 

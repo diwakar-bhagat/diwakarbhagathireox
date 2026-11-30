@@ -43,6 +43,7 @@ const useLiveStats = () => {
 
 import logo from "../assets/image.png";
 import { goHome } from "../utils/goHome";
+import { passStatusLabel } from "../utils/passStatus";
 
 function Navbar() {
   const { userData } = useSelector((state) => state.user);
@@ -186,20 +187,22 @@ function Navbar() {
                   }}
                   className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-slate-200/70 dark:border-slate-700/80 bg-white/70 dark:bg-slate-800/70 px-3 sm:px-4 py-2 text-sm sm:text-base text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition"
                 >
-                  <BsCoin size={18} className="text-amber-500" />
-                  <span className="font-medium">{userData?.credits || 0}</span>
+                  <BsCoin size={18} className="text-amber-500" aria-hidden />
+                  <span className="font-medium">{userData ? passStatusLabel(userData.entitlement) : "Sign in"}</span>
                 </button>
 
                 {showCreditPopup && (
                   <div className="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg shadow-2xl p-4 sm:p-5 z-50">
                     <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
-                      Need more credits to continue interviews?
+                      {userData?.entitlement?.passType
+                        ? `Unlimited interviews, up to ${userData.entitlement.dailyRemaining} more today.`
+                        : "A Day, Week or Month pass gives you unlimited interviews."}
                     </p>
                     <button
                       onClick={() => navigate("/pricing")}
                       className="w-full rounded-xl bg-[#5100FF] text-white py-2.5 text-sm font-medium hover:bg-[#5728F4] transition shadow-[0_0_20px_rgba(81,0,255,0.2)]"
                     >
-                      Buy more credits
+                      See passes
                     </button>
                   </div>
                 )}

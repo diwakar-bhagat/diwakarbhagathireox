@@ -2,6 +2,7 @@ import genToken from "../config/token.js"
 import User from "../models/user.model.js"
 import { getClearCookieOptions, getCookieOptions } from "../config/cookie.js";
 import { verifyFirebaseIdToken } from "../config/firebaseAdmin.js";
+import { userWithEntitlement } from "../services/userEntitlement.js";
 
 
 export const googleAuth = async (req, res) => {
@@ -41,7 +42,7 @@ export const googleAuth = async (req, res) => {
     const token = genToken(user._id);
     res.cookie("token", token, getCookieOptions());
 
-    return res.status(200).json(user);
+    return res.status(200).json(await userWithEntitlement(user));
   } catch (error) {
     if (error?.statusCode) {
       return res.status(error.statusCode).json({

@@ -344,7 +344,7 @@ function InterviewHistory() {
                             Delete unfinished session?
                         </h2>
                         <p className='mt-3 text-sm leading-relaxed text-slate-400'>
-                            Deleting this unfinished session will permanently remove it. This action will consume 50 credits.
+                            Deleting this unfinished session removes it permanently. The interview it used isn't given back.
                         </p>
                         <div className='mt-6 flex items-center justify-end gap-3'>
                             <button
