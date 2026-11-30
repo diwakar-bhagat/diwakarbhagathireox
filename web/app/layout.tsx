@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 import "./globals.css";
 
 const newsreader = localFont({
@@ -23,7 +25,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${plexSans.variable}`}>
-      <body className="bg-paper text-ink font-text antialiased">{children}</body>
+      <body className="bg-paper text-ink font-text antialiased">
+        <Header />
+        {children}
+        <Footer
+          year={new Date().getFullYear()}
+          supportEmail={process.env.SUPPORT_EMAIL || undefined}
+          legalEntity={process.env.LEGAL_ENTITY || undefined}
+        />
+      </body>
     </html>
   );
 }
