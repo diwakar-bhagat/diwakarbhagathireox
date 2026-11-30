@@ -95,8 +95,8 @@ A feature is done only when its UI, API integration, all data states (loading, e
 ## Before every commit
 
 ```bash
-cd web && npm run build && npm run lint && npm run check:slop
-cd server && npm test
+cd web && npm run check:slop && npm run lint && npm run test && npm run build
+cd server && npm test   # once server/pipeline exists (plan 2)
 ```
 
 All must pass. Paste the tail of each output in your report.
