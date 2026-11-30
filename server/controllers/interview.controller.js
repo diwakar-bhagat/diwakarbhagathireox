@@ -6,10 +6,11 @@ import { runGapEngine } from "../services/gap.engine.js";
 import { buildInterviewPlan } from "../services/interviewPlanner.service.js";
 import User from "../models/user.model.js";
 import Interview from "../models/interview.model.js";
+import { EntitlementError, entitlementErrorResponse } from "../services/entitlement.service.js";
+import { loadEntitlement, spendInterview } from "../services/userEntitlement.js";
 
 const isOwnedInterview = (interview, userId) =>
   String(interview.userId) === String(userId);
-const CREDIT_COST_PER_INTERVIEW = 50;
 const ACTIVE_INTERVIEW_STATUSES = ["Incompleted", "in_progress", "abandoned"];
 const ACTIVE_INTERVIEW_DEBOUNCE_MS = 15000;
 const STALE_SESSION_MS = 30 * 60 * 1000; // 30 minutes
@@ -1637,10 +1638,10 @@ export const generateQuestion = async (req, res) => {
       }
     }
 
-    if (user.credits < CREDIT_COST_PER_INTERVIEW) {
-      return res.status(400).json({
-        message: `Not enough credits. Minimum ${CREDIT_COST_PER_INTERVIEW} required.`
-      });
+    const entitlement = await loadEntitlement(user);
+    if (!entitlement.canStart) {
+      const { status, body } = entitlementErrorResponse(new EntitlementError(entitlement.reason));
+      return res.status(status).json(body);
     }
 
     const projectText = Array.isArray(projects) && projects.length
@@ -1823,25 +1824,20 @@ Make questions based on the candidate’s role, experience,interviewMode, projec
           : [],
     }));
 
-    let creditsWereCharged = false;
+    let spent = null;
     try {
       if ((interview.creditsCharged || 0) <= 0) {
-        user.credits -= CREDIT_COST_PER_INTERVIEW;
-        await user.save();
-        interview.creditsCharged = CREDIT_COST_PER_INTERVIEW;
+        spent = await spendInterview(user, lifecycleStartedAt);
+        interview.creditsCharged = 1;
         interview.chargedAt = lifecycleStartedAt;
-        creditsWereCharged = true;
       }
 
       await interview.save();
     } catch (persistError) {
-      if (creditsWereCharged) {
-        user.credits += CREDIT_COST_PER_INTERVIEW;
-        try {
-          await user.save();
-        } catch (revertError) {
-          console.error("failed to revert interview credit charge", revertError);
-        }
+      if (spent) {
+        await spent.revert().catch((revertError) => {
+          console.error("failed to revert interview entitlement", revertError);
+        });
       }
       if (interview?._id) {
         await Interview.findByIdAndDelete(interview._id).catch((cleanupError) => {
@@ -1854,6 +1850,7 @@ Make questions based on the candidate’s role, experience,interviewMode, projec
     res.json({
       interviewId: interview._id,
       creditsLeft: user.credits,
+      entitlement: await loadEntitlement(user),
       userName: user.name,
       user: {
         _id: user._id,
@@ -1868,6 +1865,10 @@ Make questions based on the candidate’s role, experience,interviewMode, projec
       jdAnalysis: interview.jdAnalysis
     });
   } catch (error) {
+    if (error instanceof EntitlementError) {
+      const { status, body } = entitlementErrorResponse(error);
+      return res.status(status).json(body);
+    }
     console.error("failed to create interview", error);
     return res.status(500).json({ message: "failed to create interview" })
   }
@@ -2403,25 +2404,27 @@ export const deleteInterviewSession = async (req, res) => {
 
     const previousCreditsCharged = Number(interview.creditsCharged) || 0;
     const previousChargedAt = interview.chargedAt || null;
-    const chargeNeeded = previousCreditsCharged <= 0;
-    let creditsDeducted = false;
+    let spent = null;
 
-    if (chargeNeeded) {
-      if ((Number(user.credits) || 0) < CREDIT_COST_PER_INTERVIEW) {
-        return res.status(402).json({ message: "Insufficient credits" });
+    // Deleting an unfinished session that never consumed an interview still costs one,
+    // so start-then-delete can't be used to practise for free.
+    if (previousCreditsCharged <= 0) {
+      try {
+        spent = await spendInterview(user);
+      } catch (error) {
+        if (error instanceof EntitlementError) {
+          const { status, body } = entitlementErrorResponse(error);
+          return res.status(status).json(body);
+        }
+        throw error;
       }
 
-      user.credits = (Number(user.credits) || 0) - CREDIT_COST_PER_INTERVIEW;
-      await user.save();
-      creditsDeducted = true;
-
       try {
-        interview.creditsCharged = CREDIT_COST_PER_INTERVIEW;
+        interview.creditsCharged = 1;
         interview.chargedAt = new Date();
         await interview.save();
       } catch (error) {
-        user.credits += CREDIT_COST_PER_INTERVIEW;
-        await user.save().catch(() => { });
+        await spent.revert().catch(() => { });
         throw error;
       }
     }
@@ -2431,9 +2434,8 @@ export const deleteInterviewSession = async (req, res) => {
     try {
       await interview.deleteOne();
     } catch (error) {
-      if (creditsDeducted) {
-        user.credits += CREDIT_COST_PER_INTERVIEW;
-        await user.save().catch(() => { });
+      if (spent) {
+        await spent.revert().catch(() => { });
 
         interview.creditsCharged = previousCreditsCharged;
         interview.chargedAt = previousChargedAt;
@@ -2449,6 +2451,7 @@ export const deleteInterviewSession = async (req, res) => {
     return res.status(200).json({
       success: true,
       creditsLeft: Number(user.credits) || 0,
+      entitlement: await loadEntitlement(user),
     });
   } catch (error) {
     console.error("failed to delete interview session", error);

@@ -58,9 +58,11 @@ export function consumeInterview(user, now, startedLast24h) {
   if (!canStart) throw new EntitlementError(reason);
 
   if (passType) {
-    return { source: "pass", update: hasStoredFreeCount(user) ? {} : { freeInterviewsLeft: free } };
+    return { source: "pass", update: hasStoredFreeCount(user) ? {} : { freeInterviewsLeft: free }, expect: null };
   }
-  return { source: "free", update: { freeInterviewsLeft: free - 1 } };
+  // `expect` is a compare-and-set condition: two concurrent starts can't both spend the last free interview.
+  const expect = hasStoredFreeCount(user) ? { freeInterviewsLeft: free } : { freeInterviewsLeft: { $exists: false } };
+  return { source: "free", update: { freeInterviewsLeft: free - 1 }, expect };
 }
 
 export function grantPass(passType, now) {
@@ -77,4 +79,13 @@ export function listPlans() {
 export function passGrantUpdate(payment, now) {
   if (payment?.passType) return { $set: grantPass(payment.passType, now) };
   return { $inc: { credits: Number(payment?.credits) || 0 } };
+}
+
+const ENTITLEMENT_MESSAGES = {
+  NO_ENTITLEMENT: "You've used your free interviews. Get a pass to keep practising.",
+  DAILY_CAP: `You've started ${DAILY_INTERVIEW_CAP} interviews in the last 24 hours. You can start another once the oldest is 24 hours old.`,
+};
+
+export function entitlementErrorResponse(error) {
+  return { status: 402, body: { error: error.code, message: ENTITLEMENT_MESSAGES[error.code] } };
 }

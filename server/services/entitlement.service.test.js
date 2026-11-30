@@ -12,6 +12,7 @@ import {
   listPlans,
   EntitlementError,
   passGrantUpdate,
+  entitlementErrorResponse,
 } from "./entitlement.service.js";
 
 const now = new Date("2026-12-01T10:00:00Z");
@@ -119,4 +120,30 @@ test("a pass payment grants the pass from now", () => {
 
 test("a payment made before passes still grants its credits", () => {
   assert.deepEqual(passGrantUpdate({ credits: 150 }, now), { $inc: { credits: 150 } });
+});
+
+test("no entitlement maps to a 402 that points at passes", () => {
+  assert.deepEqual(entitlementErrorResponse(new EntitlementError("NO_ENTITLEMENT")), {
+    status: 402,
+    body: { error: "NO_ENTITLEMENT", message: "You've used your free interviews. Get a pass to keep practising." },
+  });
+});
+
+test("the daily cap maps to a 402 that names the cap", () => {
+  assert.deepEqual(entitlementErrorResponse(new EntitlementError("DAILY_CAP")), {
+    status: 402,
+    body: {
+      error: "DAILY_CAP",
+      message: "You've started 10 interviews in the last 24 hours. You can start another once the oldest is 24 hours old.",
+    },
+  });
+});
+
+test("a free interview only writes if the count is still what was read", () => {
+  assert.deepEqual(consumeInterview({ freeInterviewsLeft: 1 }, now, 0).expect, { freeInterviewsLeft: 1 });
+  assert.deepEqual(consumeInterview({ credits: 100 }, now, 0).expect, { freeInterviewsLeft: { $exists: false } });
+});
+
+test("a pass interview has no write condition", () => {
+  assert.equal(consumeInterview(activePass, now, 0).expect, null);
 });
