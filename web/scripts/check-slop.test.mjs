@@ -25,3 +25,4 @@ test("as any", () => only(scanText("x.ts", "const a = b as any;"), "any-type", 1
 test("any with a reason is allowed", () => assert.deepEqual(scanText("x.tsx", "const a: any = 1; // any: third-party type"), []));
 test("file too long", () => only(scanText("x.ts", "x\n".repeat(401)), "file-too-long", 401));
 test("400 lines is fine", () => assert.deepEqual(scanText("x.ts", Array(400).fill("x").join("\n")), []));
+test("© ® ™ are not emoji", () => assert.deepEqual(scanText("x.tsx", "© 2026 HireOX® Plex™"), []));

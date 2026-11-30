@@ -12,7 +12,7 @@ const BANNED_RE = new RegExp(`(?<![\\w-])(${BANNED.map(escape).join("|")})(?![\\
 const ARBITRARY_RE = /-\[(#[0-9a-fA-F]{3,8}|\d+(\.\d+)?(px|rem|em))\]/g;
 const HEX_RE = /#[0-9a-fA-F]{3,8}\b/g;
 const DECORATIVE_RE = /backdrop-blur|bg-gradient-|bg-linear-|bg-radial-|bg-conic-|linear-gradient\(|radial-gradient\(|conic-gradient\(/g;
-const EMOJI_RE = /\p{Extended_Pictographic}/gu;
+const EMOJI_RE = /(?![©®™])\p{Extended_Pictographic}/gu;
 const ANY_RE = /(:\s*any\b|\bas any\b)/g;
 const MAX_LINES = 400;
 

@@ -1,0 +1,21 @@
+/* The only place colours, fonts and radii are defined. Tailwind generates
+   utilities from these (text-ink, bg-paper, font-display, rounded-card). */
+@theme {
+  --color-ink: #17161a;
+  --color-ink-muted: #57534c;
+  --color-paper: #f6f3ec;
+  --color-paper-raised: #fffdf8;
+  --color-rule: #dcd5c8;
+  --color-accent: #a8361e;
+  --color-on-accent: #fffdf8;
+  --color-success: #23683f;
+  --color-warning: #8a5a00;
+  --color-danger: #a12a1c;
+
+  --radius-card: 0.75rem;
+}
+
+@theme inline {
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-text: var(--font-plex-sans), ui-sans-serif, sans-serif;
+}
