@@ -72,3 +72,9 @@ export function grantPass(passType, now) {
 export function listPlans() {
   return Object.entries(PASSES).map(([id, p]) => ({ id, label: p.label, amount: p.amount, durationMs: p.durationMs }));
 }
+
+// Payments made before passes carry credits; newer ones carry a passType.
+export function passGrantUpdate(payment, now) {
+  if (payment?.passType) return { $set: grantPass(payment.passType, now) };
+  return { $inc: { credits: Number(payment?.credits) || 0 } };
+}

@@ -11,6 +11,7 @@ import {
   grantPass,
   listPlans,
   EntitlementError,
+  passGrantUpdate,
 } from "./entitlement.service.js";
 
 const now = new Date("2026-12-01T10:00:00Z");
@@ -108,4 +109,14 @@ test("describeEntitlement hides an expired pass", () => {
   assert.equal(d.passType, null);
   assert.equal(d.canStart, false);
   assert.equal(d.reason, "NO_ENTITLEMENT");
+});
+
+test("a pass payment grants the pass from now", () => {
+  assert.deepEqual(passGrantUpdate({ passType: "day" }, now), {
+    $set: { passType: "day", passExpiresAt: new Date(now.getTime() + 24 * HOUR) },
+  });
+});
+
+test("a payment made before passes still grants its credits", () => {
+  assert.deepEqual(passGrantUpdate({ credits: 150 }, now), { $inc: { credits: 150 } });
 });

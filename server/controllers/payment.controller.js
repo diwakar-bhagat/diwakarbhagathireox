@@ -2,11 +2,14 @@ import Payment from "../models/payment.model.js";
 import User from "../models/user.model.js";
 import razorpay from "../services/razorpay.service.js";
 import crypto from "crypto"
-
-const PLAN_CONFIG = {
-  basic: { amount: 39, credits: 150 },
-  pro: { amount: 69, credits: 350 },
-};
+import {
+  PASSES,
+  listPlans,
+  passGrantUpdate,
+  FREE_INTERVIEWS_ON_SIGNUP,
+  DAILY_INTERVIEW_CAP,
+} from "../services/entitlement.service.js";
+import { userWithEntitlement } from "../services/userEntitlement.js";
 
 const RAZORPAY_ORDER_SECRET = process.env.RAZORPAY_KEY_SECRET;
 const RAZORPAY_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
@@ -32,7 +35,8 @@ const getRawRequestBodyBuffer = (body) => {
   return Buffer.from(JSON.stringify(body ?? {}), "utf8");
 };
 
-const grantCreditsForPayment = async ({ payment, razorpayPaymentId, webhookEventId }) => {
+// The creditsGranted claim makes the grant happen once, whether verify or the webhook arrives first.
+const grantPayment = async ({ payment, razorpayPaymentId, webhookEventId }) => {
   const setPayload = {
     status: "paid",
     creditsGranted: true,
@@ -59,7 +63,7 @@ const grantCreditsForPayment = async ({ payment, razorpayPaymentId, webhookEvent
 
   const updatedUser = await User.findByIdAndUpdate(
     payment.userId,
-    { $inc: { credits: payment.credits } },
+    passGrantUpdate(payment, new Date()),
     { new: true }
   );
 
@@ -67,10 +71,18 @@ const grantCreditsForPayment = async ({ payment, razorpayPaymentId, webhookEvent
     await Payment.findByIdAndUpdate(payment._id, {
       $set: { creditsGranted: false },
     });
-    throw new Error("User not found while crediting payment.");
+    throw new Error("User not found while granting payment.");
   }
 
   return { alreadyProcessed: false, user: updatedUser };
+};
+
+export const getPlans = (req, res) => {
+  res.json({
+    plans: listPlans(),
+    freeInterviewsOnSignup: FREE_INTERVIEWS_ON_SIGNUP,
+    dailyInterviewCap: DAILY_INTERVIEW_CAP,
+  });
 };
 
 export const createOrder = async (req, res) => {
@@ -81,16 +93,11 @@ export const createOrder = async (req, res) => {
       return res.status(400).json({ message: "Invalid plan data" });
     }
 
-    const plan = PLAN_CONFIG[planId];
-    if (!plan) {
+    const pass = Object.hasOwn(PASSES, planId) ? PASSES[planId] : null;
+    if (!pass) {
       return res.status(400).json({ message: "Invalid plan data" });
     }
-
-    const amount = Number(plan.amount);
-    const credits = Number(plan.credits);
-    if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(credits) || credits <= 0) {
-      return res.status(400).json({ message: "Invalid plan data" });
-    }
+    const amount = pass.amount;
 
     if (!req.userId) {
       return res.status(401).json({ message: "Unauthorized" });
@@ -112,8 +119,8 @@ export const createOrder = async (req, res) => {
     await Payment.create({
       userId: req.userId,
       planId,
+      passType: planId,
       amount,
-      credits,
       razorpayOrderId: order.id,
       status: "created",
     });
@@ -174,7 +181,7 @@ export const verifyPayment = async (req, res) => {
       return res.status(403).json({ message: "Forbidden" });
     }
 
-    const { alreadyProcessed, user } = await grantCreditsForPayment({
+    const { alreadyProcessed, user } = await grantPayment({
       payment,
       razorpayPaymentId: razorpay_payment_id,
       webhookEventId: null,
@@ -185,14 +192,14 @@ export const verifyPayment = async (req, res) => {
       return res.json({
         success: true,
         message: "Already processed",
-        user: latestUser,
+        user: latestUser ? await userWithEntitlement(latestUser) : null,
       });
     }
 
     res.json({
       success: true,
-      message: "Payment verified and credits added",
-      user,
+      message: "Payment verified and pass activated",
+      user: await userWithEntitlement(user),
     });
 
   } catch (error) {
@@ -250,7 +257,7 @@ export const handleRazorpayWebhook = async (req, res) => {
     }
 
     if (PAID_WEBHOOK_EVENTS.has(event)) {
-      const { alreadyProcessed } = await grantCreditsForPayment({
+      const { alreadyProcessed } = await grantPayment({
         payment,
         razorpayPaymentId,
         webhookEventId,

@@ -7,6 +7,7 @@ const paymentSchema = new mongoose.Schema({
       required: true,
     },
     planId: String,
+    passType: String,
     amount: Number,
     credits: Number,
     razorpayOrderId: String,
