@@ -42,6 +42,7 @@ const useLiveStats = () => {
 };
 
 import logo from "../assets/image.png";
+import { goHome } from "../utils/goHome";
 
 function Navbar() {
   const { userData } = useSelector((state) => state.user);
@@ -122,7 +123,7 @@ function Navbar() {
       dispatch(setUserData(null));
       setShowCreditPopup(false);
       setShowUserPopup(false);
-      navigate("/");
+      goHome();
     } catch (error) {
       console.log(error);
     }
@@ -144,7 +145,7 @@ function Navbar() {
 
           <div className="relative z-10 flex items-center justify-between gap-3 sm:gap-4">
             <button
-              onClick={() => navigate("/")}
+              onClick={() => goHome()}
               className="flex items-center gap-2.5 sm:gap-3 rounded-xl px-2 py-1.5 hover:bg-white/60 dark:hover:bg-slate-800/60 transition"
             >
               <div className="grid h-9 w-9 overflow-hidden place-items-center rounded-xl bg-black text-white shadow-md shadow-black/20">

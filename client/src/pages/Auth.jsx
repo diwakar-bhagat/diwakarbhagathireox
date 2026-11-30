@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { BsRobot } from "react-icons/bs";
 import { IoSparkles } from "react-icons/io5";
 import { motion as Motion } from "motion/react"
@@ -12,6 +12,7 @@ import { ServerUrl } from '../App';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import logo from '../assets/image.png'
+import { goHome } from "../utils/goHome";
 
 function Auth({ isModel = false }) {
     const dispatch = useDispatch();
@@ -19,13 +20,18 @@ function Auth({ isModel = false }) {
     const navigate = useNavigate();
     const location = useLocation();
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const redirectPath = location.state?.from || "/";
+    const redirectPath = location.state?.from || null;
+    // With no page to return to, go to the new homepage (a full load, see goHome).
+    const finishSignIn = useCallback(() => {
+        if (redirectPath) navigate(redirectPath, { replace: true });
+        else goHome({ replace: true });
+    }, [navigate, redirectPath]);
 
     useEffect(() => {
         if (isModel) return;
         if (!userData) return;
-        navigate(redirectPath, { replace: true });
-    }, [isModel, userData, navigate, redirectPath]);
+        finishSignIn();
+    }, [isModel, userData, finishSignIn]);
 
     const handleGoogleAuth = async () => {
         if (isSubmitting) return;
@@ -51,7 +57,7 @@ function Auth({ isModel = false }) {
 
             dispatch(setUserData(response.data));
             if (!isModel) {
-                navigate(redirectPath, { replace: true });
+                finishSignIn();
             }
         } catch (error) {
             const authErrorCode = error?.code || "";

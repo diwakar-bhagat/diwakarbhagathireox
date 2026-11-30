@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setUserData } from '../redux/userSlice'
 import Skeleton from '../components/loaders/Skeleton'
 import { clearInterviewClientState, getActiveInterviewClientId } from '../utils/interviewSessionReset'
+import { goHome } from "../utils/goHome";
 function InterviewHistory() {
     const dispatch = useDispatch()
     const userData = useSelector((state) => state.user.userData)
@@ -160,7 +161,7 @@ function InterviewHistory() {
 
                 <div className='mb-10 w-full flex items-start gap-4 flex-wrap'>
                     <button
-                        onClick={() => navigate("/")}
+                        onClick={() => goHome()}
                         className='mt-1 p-3 rounded-full glass-card hover:bg-white/10 transition'>
                         <FaArrowLeft className='text-slate-300' />
                     </button>

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion as Motion, useReducedMotion } from "motion/react";
 import axios from "axios";
 import { getRedirectResult, onAuthStateChanged } from "firebase/auth";
@@ -14,6 +14,7 @@ import {
 } from "./redux/uiSlice";
 import { EASE_APPLE } from "./motion/config";
 import RouteFallbackSkeleton from "./components/loaders/RouteFallbackSkeleton";
+import RedirectHome from "./components/RedirectHome";
 
 const Home = lazy(() => import("./pages/Home"));
 const Auth = lazy(() => import("./pages/Auth"));
@@ -250,7 +251,7 @@ function App() {
               <Route path='/history' element={<InterviewHistory />} />
               <Route path='/pricing' element={<Pricing />} />
               <Route path='/report/:id' element={<InterviewReport />} />
-              <Route path='*' element={<Navigate to='/' replace />} />
+              <Route path='*' element={<RedirectHome />} />
             </Routes>
           </Motion.div>
         </AnimatePresence>
