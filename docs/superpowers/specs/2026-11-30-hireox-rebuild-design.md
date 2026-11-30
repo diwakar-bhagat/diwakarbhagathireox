@@ -178,6 +178,8 @@ Each phase ships on its own and leaves production working. Phases 1 and 2 run in
 ## 12. Decisions and open items
 
 **Decided by you**
+- Payment follows hiregram's model exactly (2026-11-30): 2 free interviews, then Day / Week / Month passes; passes aren't refunded.
+- Browsing is open; sign-in is asked for only when the user adds something of their own (resume, job description, payment), in place, without losing what they selected.
 - HireOX V1 is for candidates practising interviews. Employer-side hiring (jobs, sourcing, ATS) is out of scope.
 - The interviewer is TARS.
 - Pricing follows hiregram's pass model.
