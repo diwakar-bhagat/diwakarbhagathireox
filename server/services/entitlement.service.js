@@ -76,9 +76,25 @@ export function listPlans() {
 }
 
 // Payments made before passes carry credits; newer ones carry a passType.
+// A credit payment confirmed after the user migrated must also add free
+// interviews, or the money is lost; unmigrated users convert on first read.
 export function passGrantUpdate(payment, now) {
   if (payment?.passType) return { $set: grantPass(payment.passType, now) };
-  return { $inc: { credits: Number(payment?.credits) || 0 } };
+  const credits = Number(payment?.credits) || 0;
+  return [
+    {
+      $set: {
+        credits: { $add: [{ $ifNull: ["$credits", 0] }, credits] },
+        freeInterviewsLeft: {
+          $cond: [
+            { $eq: [{ $type: "$freeInterviewsLeft" }, "missing"] },
+            "$$REMOVE",
+            { $add: ["$freeInterviewsLeft", Math.floor(credits / LEGACY_CREDITS_PER_INTERVIEW)] },
+          ],
+        },
+      },
+    },
+  ];
 }
 
 const ENTITLEMENT_MESSAGES = {

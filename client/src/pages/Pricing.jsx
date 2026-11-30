@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FaArrowLeft, FaCheckCircle } from 'react-icons/fa'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios';
@@ -35,6 +35,12 @@ function Pricing() {
   const [loadError, setLoadError] = useState("")
   const [loadingPlan, setLoadingPlan] = useState(null)
   const [confirmPlan, setConfirmPlan] = useState(null)
+  const confirmButtonRef = useRef(null)
+
+  // Move focus into the replace-pass dialog so it's announced and reachable on any screen size.
+  useEffect(() => {
+    if (confirmPlan) confirmButtonRef.current?.focus()
+  }, [confirmPlan])
 
   useEffect(() => {
     return () => {
@@ -78,7 +84,7 @@ function Pricing() {
         handler: async function (response) {
           try {
             const verifypay = await axios.post(ServerUrl + "/api/payment/verify", response, { withCredentials: true })
-            dispatch(setUserData(verifypay.data.user))
+            if (verifypay.data.user) dispatch(setUserData(verifypay.data.user))
             dispatch(setPaymentProcessing({ status: "success" }))
             setLoadingPlan(null);
             window.setTimeout(() => navigate("/interview"), 320);
@@ -149,18 +155,26 @@ function Pricing() {
       {catalog && (
         <>
           {confirmPlan && activePass && (
-            <div role="alertdialog" aria-labelledby="replace-pass" className="max-w-xl mx-auto mb-8 glass-card p-6">
-              <h2 id="replace-pass" className="text-lg font-semibold text-slate-100">Replace your current pass?</h2>
-              <p className="text-slate-300 mt-2 text-sm">
-                Your {passLabel(activePass.passType)} ends {formatPassEnd(activePass.passExpiresAt)}. Buying the {confirmPlan.label} ends it now and starts the new one. Remaining time isn't carried over.
-              </p>
-              <div className="mt-5 flex gap-3">
-                <button onClick={() => pay(confirmPlan)} className="rounded-xl bg-[#5100FF] text-white px-5 py-2.5 text-sm font-semibold">
-                  Buy the {confirmPlan.label}
-                </button>
-                <button onClick={() => setConfirmPlan(null)} className="rounded-xl border border-white/20 text-slate-200 px-5 py-2.5 text-sm">
-                  Keep my current pass
-                </button>
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="replace-pass"
+                onKeyDown={(e) => { if (e.key === "Escape") setConfirmPlan(null) }}
+                className="w-full max-w-xl glass-card p-6"
+              >
+                <h2 id="replace-pass" className="text-lg font-semibold text-slate-100">Replace your current pass?</h2>
+                <p className="text-slate-300 mt-2 text-sm">
+                  Your {passLabel(activePass.passType)} ends {formatPassEnd(activePass.passExpiresAt)}. Buying the {confirmPlan.label} ends it now and starts the new one. Remaining time isn't carried over.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button ref={confirmButtonRef} onClick={() => pay(confirmPlan)} className="rounded-xl bg-[#5100FF] text-white px-5 py-2.5 text-sm font-semibold">
+                    Buy the {confirmPlan.label}
+                  </button>
+                  <button onClick={() => setConfirmPlan(null)} className="rounded-xl border border-white/20 text-slate-200 px-5 py-2.5 text-sm">
+                    Keep my current pass
+                  </button>
+                </div>
               </div>
             </div>
           )}

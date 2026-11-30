@@ -61,10 +61,12 @@ const grantPayment = async ({ payment, razorpayPaymentId, webhookEventId }) => {
     return { alreadyProcessed: true, user: null };
   }
 
+  const grant = passGrantUpdate(payment, new Date());
   const updatedUser = await User.findByIdAndUpdate(
     payment.userId,
-    passGrantUpdate(payment, new Date()),
-    { new: true }
+    grant,
+    // Credit payments made before passes use a pipeline update (see passGrantUpdate).
+    { new: true, updatePipeline: Array.isArray(grant) }
   );
 
   if (!updatedUser) {
@@ -173,12 +175,18 @@ export const verifyPayment = async (req, res) => {
       return res.status(404).json({ message: "Payment not found" });
     }
 
-    if (payment.status === "paid") {
-      return res.json({ success: true, message: "Already processed" });
-    }
-
     if (String(payment.userId) !== String(req.userId)) {
       return res.status(403).json({ message: "Forbidden" });
+    }
+
+    // The webhook may have granted the pass first; the client still needs the user back.
+    if (payment.status === "paid") {
+      const paidUser = await User.findById(req.userId);
+      return res.json({
+        success: true,
+        message: "Already processed",
+        user: paidUser ? await userWithEntitlement(paidUser) : null,
+      });
     }
 
     const { alreadyProcessed, user } = await grantPayment({

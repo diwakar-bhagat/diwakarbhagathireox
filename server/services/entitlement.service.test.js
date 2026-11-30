@@ -118,8 +118,21 @@ test("a pass payment grants the pass from now", () => {
   });
 });
 
-test("a payment made before passes still grants its credits", () => {
-  assert.deepEqual(passGrantUpdate({ credits: 150 }, now), { $inc: { credits: 150 } });
+test("a payment made before passes adds credits, and free interviews for already-migrated users", () => {
+  assert.deepEqual(passGrantUpdate({ credits: 150 }, now), [
+    {
+      $set: {
+        credits: { $add: [{ $ifNull: ["$credits", 0] }, 150] },
+        freeInterviewsLeft: {
+          $cond: [
+            { $eq: [{ $type: "$freeInterviewsLeft" }, "missing"] },
+            "$$REMOVE",
+            { $add: ["$freeInterviewsLeft", 3] },
+          ],
+        },
+      },
+    },
+  ]);
 });
 
 test("no entitlement maps to a 402 that points at passes", () => {

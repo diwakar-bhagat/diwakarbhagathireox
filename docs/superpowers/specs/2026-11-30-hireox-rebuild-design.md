@@ -173,6 +173,7 @@ Each phase ships on its own and leaves production working. Phases 1 and 2 run in
 - **Interview length stays fixed in V1.** 5 questions, time limits 60/60/90/90/120 s, as today. The Conduct "actions" (follow up, probe deeper, move on) decide *how the next question is written*, not how many there are. The timer and the report shape stay as they are (credits give way to passes, section 7), and the old Vite client keeps working against the API until cutover.
 - **Rubric fields are kept, not renamed.** The existing `score`, `correctness`, `communication`, `confidence` and the 7-part `evaluationRubric` stay. A new additive `evidence: [{ questionIndex, quote, reason }]` is stored per scored dimension.
 - **Old interviews get no backfill.** Reports for interviews completed before evidence tagging show their scores with a small label: "Recorded before answer links were added." No LLM backfill.
+- **An interview counts when it starts (2026-11-30, open for your review).** §7's "counts only past a minimum length" is not built: HireOX's AI costs are incurred when questions are generated at start, and refunding short sessions would let start-and-delete bypass the daily cap. A session that fails because of a server error is already refunded.
 - **Timer on refresh.** The question in progress restarts its timer when the room reloads; answered questions stay answered. The existing 30-minute stale rule still abandons a session, and `?resume=1` still reactivates one.
 
 ## 12. Decisions and open items
