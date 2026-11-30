@@ -86,3 +86,39 @@ In Render frontend "Redirects/Rewrites":
 - Backend `CLIENT_ORIGINS` missing canonical domains
 - Env changed without redeploy
 - Webhook still targeting old URL
+
+---
+
+# Next.js web service (`web/`): new homepage in front of the legacy client
+
+The Next.js app serves `/`, `/rounds/*`, `/about`, `/sitemap.xml`, `/robots.txt` and `/opengraph-image`. Every other path (`/interview`, `/auth`, `/history`, `/report/:id`, `/pricing`, `/assets/*`) is proxied to the legacy Vite static site. Nothing else changes: the legacy client still calls the API directly.
+
+## Environment
+
+| Variable | Value | When it's read |
+|---|---|---|
+| `LEGACY_CLIENT_ORIGIN` | the legacy static site's Render URL, e.g. `https://diwakarbhagathireox.onrender.com` | **Build time.** Next bakes rewrites into the build; changing it needs a redeploy. The build fails if it's missing. |
+| `NEXT_PUBLIC_SITE_URL` | `https://hireox.in` | Build time (metadata, sitemap) |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | same key as `VITE_FIREBASE_APIKEY` | Build time (newsletter form) |
+| `SUPPORT_EMAIL` | optional; adds Contact and the email to the footer | Build time |
+| `LEGAL_ENTITY` | optional; adds the entity to the footer | Build time |
+
+## Steps
+
+1. **Find the legacy origin.** Note the Render URL of the current static client (`ox-client.onrender.com` or `diwakarbhagathireox.onrender.com`). Check `https://<it>/history` loads the app.
+2. **Create a Render web service:** root directory `web`, Node 22, build `npm ci && npm run build`, start `npm run start`, with the environment above.
+3. **Verify on the service's own onrender URL, before touching DNS:**
+   - `/` and `/rounds/hr` show the new site; `/rounds/dsa` shows the new 404.
+   - `/interview`, `/auth`, `/history`, `/pricing` and `/report/<a real id>` load the legacy app.
+   - Google sign-in from `/auth` works.
+   - View source of `/` contains "Practise the interview before it counts."
+4. **Move the custom domains** `hireox.in` and `www.hireox.in` from the static site to the web service in Render. Re-create the `www` → `hireox.in` 301 on the web service. Repeat step 3's checks on `https://hireox.in`.
+5. **Submit one address in the footer newsletter form** and confirm it appears in Firestore `newsletter_subscribers`.
+
+## Don't
+
+- **Don't add a redirect from the legacy static site's onrender URL to `hireox.in`.** The web service proxies to that URL, so a redirect there creates a loop. (This replaces "add 301 to canonical" in *Canonical Domain Enforcement* above for the static site.)
+
+## Rollback
+
+Move `hireox.in` and `www.hireox.in` back to the static site in Render. Nothing else changed.
