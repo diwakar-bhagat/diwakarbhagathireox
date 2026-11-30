@@ -34,3 +34,7 @@ export function footerLegalLine(opts: { year: number; legalEntity?: string; supp
   if (opts.supportEmail) parts.push(opts.supportEmail);
   return parts;
 }
+
+export function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || "https://hireox.in").replace(/\/+$/, "");
+}

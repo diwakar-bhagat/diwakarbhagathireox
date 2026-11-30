@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const newsreader = localFont({
@@ -19,7 +20,10 @@ const plexSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "HireOX",
+  metadataBase: new URL(siteUrl()),
+  title: "HireOX · Mock interviews with TARS",
+  description:
+    "Practise interviews with TARS. It reads your resume, asks what a real panel would, and scores every answer.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -8,6 +8,7 @@ export type RewriteGroups = {
 
 // Routes the new site doesn't own fall through to the legacy Vite client,
 // so the app keeps working while screens move over one at a time.
+// /rounds/* is excluded: an unknown round must get this site's 404, not the legacy app.
 export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   const origin = (legacyOrigin ?? "").trim().replace(/\/+$/, "");
   if (!origin) {
@@ -19,6 +20,6 @@ export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   return {
     beforeFiles: [],
     afterFiles: [],
-    fallback: [{ source: "/:path*", destination: `${origin}/:path*` }],
+    fallback: [{ source: "/:path((?!rounds(?:/|$)).*)", destination: `${origin}/:path` }],
   };
 }
