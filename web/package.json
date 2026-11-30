@@ -7,8 +7,9 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test": "vitest run && node --test \"scripts/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "check:slop": "node scripts/check-slop.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
