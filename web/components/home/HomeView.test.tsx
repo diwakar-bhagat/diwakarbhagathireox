@@ -32,3 +32,12 @@ describe("HomeView", () => {
     expect(screen.getByText("Your first 2 interviews are free.")).toBeInTheDocument();
   });
 });
+
+describe("HomeView cost answer", () => {
+  it("explains passes after the free interviews", () => {
+    render(<HomeView report={null} />);
+    expect(
+      screen.getByText(/Your first 2 interviews are free\. After that, a Day, Week or Month pass gives you unlimited interviews\./),
+    ).toBeInTheDocument();
+  });
+});

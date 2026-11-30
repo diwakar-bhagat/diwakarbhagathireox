@@ -105,14 +105,14 @@ The Next.js app serves `/`, `/rounds/*`, `/about`, `/sitemap.xml`, `/robots.txt`
 
 ## Before switching domains
 
-These two gates must be met first:
+These two gates must be met first. (Signing in now returns to the new homepage; that gate is closed.)
 
 1. **A real sample report is committed.** Without it the homepage shows no product, only text. Run a real interview with someone who agrees to it being shown, save the JSON from `GET https://ox-server-90t3.onrender.com/api/interview/report/<id>` while signed in, then:
    ```bash
    cd web && node scripts/import-report.mjs ~/Downloads/report.json && npm run build
    ```
    The script keeps only role, scores, questions and feedback. The candidate's answers and ids never reach the repo. Read the result before committing it.
-2. **Signing in from the new header returns to the new homepage.** Today the legacy `/auth` page client-routes to `/` after sign-in and shows the old Home. That needs a small change in `client/` (owner decision).
+2. **Passes work end to end in Razorpay test mode.** With `RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET` set to test keys on a staging server and `VITE_RAZORPAY_KEY_ID` on a staging client: sign in, buy a Day pass with a Razorpay test card, and check that the navbar shows "Day pass · ends …", an interview starts, and `GET /api/user/current-user` returns `entitlement.passType: "day"`. Then check one signed-out flow: on `/interview`, choose a PDF, press Extract Profile, sign in in the pop-up, and the upload carries on.
 
 ## Steps
 

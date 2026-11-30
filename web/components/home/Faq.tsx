@@ -20,7 +20,7 @@ const ITEMS: { q: string; a: ReactNode }[] = [
     q: "What does it cost?",
     a: (
       <>
-        {`Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free. After that, see `}
+        {`Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free. After that, a Day, Week or Month pass gives you unlimited interviews. See `}
         <a href={LEGACY_ROUTES.pricing} className="underline underline-offset-2">
           pricing
         </a>

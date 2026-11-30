@@ -7,6 +7,7 @@ on:
       - "web/**"
       - "server/models/**"
       - "server/controllers/interview.controller.js"
+      - "server/services/entitlement.service.js"
       - ".github/workflows/web.yml"
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - "web/**"
       - "server/models/**"
       - "server/controllers/interview.controller.js"
+      - "server/services/entitlement.service.js"
       - ".github/workflows/web.yml"
 
 jobs:

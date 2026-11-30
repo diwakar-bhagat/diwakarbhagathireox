@@ -38,9 +38,9 @@ describe("catalog matches the server", () => {
     expect(Math.max(...limits)).toBe(INTERVIEW_FACTS.answerSecondsMax);
   });
 
-  it("derives free interviews from sign-up credits and cost per interview", () => {
-    const signUpCredits = Number(server("models/user.model.js").match(/credits:\s*\{[^}]*default:\s*(\d+)/)![1]);
-    const cost = Number(server("controllers/interview.controller.js").match(/CREDIT_COST_PER_INTERVIEW\s*=\s*(\d+)/)![1]);
-    expect(Math.floor(signUpCredits / cost)).toBe(INTERVIEW_FACTS.freeInterviews);
+  it("uses the free interviews from the server's entitlement service", () => {
+    const match = server("services/entitlement.service.js").match(/FREE_INTERVIEWS_ON_SIGNUP\s*=\s*(\d+)/);
+    expect(match, "FREE_INTERVIEWS_ON_SIGNUP not found").not.toBeNull();
+    expect(Number(match![1])).toBe(INTERVIEW_FACTS.freeInterviews);
   });
 });
