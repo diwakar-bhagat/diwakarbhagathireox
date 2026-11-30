@@ -90,7 +90,7 @@ Rules for every stage:
 
 ## 6. Frontend
 
-**Stack.** Next.js (App Router, TypeScript), Tailwind v4, `motion` for scroll chapters, `lucide-react` icons, `recharts` for report charts, TanStack Query for server data, Firebase JS SDK for Google sign-in, Razorpay checkout. Redux, axios interceptors, `react-icons` and the boot preloader are dropped.
+**Stack.** Next.js (App Router, TypeScript), Tailwind v4, `lucide-react` icons, `recharts` for report charts, TanStack Query for server data, Firebase JS SDK for Google sign-in, Razorpay checkout. Redux, axios interceptors, `react-icons` and the boot preloader are dropped.
 
 **API wiring.** Next.js rewrites `/api/*` to the Express server, so the browser only ever talks to `hireox.in`. That removes CORS and cross-site cookie problems. The server keeps its existing auth (JWT cookie, or a Firebase ID token as a bearer header).
 

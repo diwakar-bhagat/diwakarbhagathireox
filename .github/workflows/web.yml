@@ -1,11 +1,20 @@
 name: web
 
+# The server paths are read by web/lib/catalog.test.ts (drift guards).
 on:
   pull_request:
-    paths: ["web/**"]
+    paths:
+      - "web/**"
+      - "server/models/**"
+      - "server/controllers/interview.controller.js"
+      - ".github/workflows/web.yml"
   push:
     branches: [main]
-    paths: ["web/**"]
+    paths:
+      - "web/**"
+      - "server/models/**"
+      - "server/controllers/interview.controller.js"
+      - ".github/workflows/web.yml"
 
 jobs:
   check:

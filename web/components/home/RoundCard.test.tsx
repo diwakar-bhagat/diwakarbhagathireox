@@ -30,8 +30,8 @@ describe("RoundCard", () => {
     expect(header).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("links Start this round to interview setup", () => {
+  it("links Start an interview to interview setup", () => {
     render(<RoundCard round={round} />);
-    expect(screen.getByRole("link", { name: "Start this round" })).toHaveAttribute("href", "/interview");
+    expect(screen.getByRole("link", { name: "Start an interview" })).toHaveAttribute("href", "/interview");
   });
 });

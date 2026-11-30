@@ -39,7 +39,7 @@ export default async function RoundPage({ params }: Props) {
       <blockquote className="mt-4 border-l-2 border-accent pl-4 font-display text-xl">{round.sampleQuestion}</blockquote>
 
       <a href={LEGACY_ROUTES.startInterview} className={`${primaryButton} mt-12`}>
-        Start this round
+        Start an interview
       </a>
     </main>
   );

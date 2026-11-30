@@ -103,6 +103,17 @@ The Next.js app serves `/`, `/rounds/*`, `/about`, `/sitemap.xml`, `/robots.txt`
 | `SUPPORT_EMAIL` | optional; adds Contact and the email to the footer | Build time |
 | `LEGAL_ENTITY` | optional; adds the entity to the footer | Build time |
 
+## Before switching domains
+
+These two gates must be met first:
+
+1. **A real sample report is committed.** Without it the homepage shows no product, only text. Run a real interview with someone who agrees to it being shown, save the JSON from `GET https://ox-server-90t3.onrender.com/api/interview/report/<id>` while signed in, then:
+   ```bash
+   cd web && node scripts/import-report.mjs ~/Downloads/report.json && npm run build
+   ```
+   The script keeps only role, scores, questions and feedback. The candidate's answers and ids never reach the repo. Read the result before committing it.
+2. **Signing in from the new header returns to the new homepage.** Today the legacy `/auth` page client-routes to `/` after sign-in and shows the old Home. That needs a small change in `client/` (owner decision).
+
 ## Steps
 
 1. **Find the legacy origin.** Note the Render URL of the current static client (`ox-client.onrender.com` or `diwakarbhagathireox.onrender.com`). Check `https://<it>/history` loads the app.

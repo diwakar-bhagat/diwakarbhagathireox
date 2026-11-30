@@ -226,7 +226,7 @@ Exact catalog copy:
   - `ReportSummary`: renders target role, `readinessScore10` as `7.2 / 10`, five labelled scores (`Structure`, `Examples`, `Depth`, `Trade-offs`, `Clarity`), every question, and an unanswered question shown as `Not answered`, never `0`. The rework question is under the heading `Rework this answer first`.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement.** No calculations in the component beyond formatting. Rework selection comes from `pickAnswerToRework`.
-- [ ] **Step 4: Get the sample report (needs a person).** A team member runs a real interview on hireox.in, then, while signed in, opens `https://ox-server-90t3.onrender.com/api/interview/report/<id>`. They save the JSON as `web/content/sample-report.json`, removing `interviewId`, `createdAt`, and anything that names a person. It must be a real interview by someone who agreed to it being shown. Never write or edit the scores or feedback by hand. Until the file exists, the homepage omits the report chapter (Task 7).
+- [ ] **Step 4: Get the sample report (needs a person).** A team member runs a real interview on hireox.in with someone who agrees to it being shown, saves the JSON of `GET https://ox-server-90t3.onrender.com/api/interview/report/<id>` while signed in, and runs `node scripts/import-report.mjs <file>`. The script writes `web/content/sample-report.json` with only the fields the homepage shows; answers and ids are dropped. Never write or edit the scores or feedback by hand. Until the file exists, the homepage omits the report chapter (Task 7).
 - [ ] **Step 5: Run** → PASS.
 - [ ] **Step 6: Commit.** `feat(web): report summary component and sample report loader`
 

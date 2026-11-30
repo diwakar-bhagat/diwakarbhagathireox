@@ -36,7 +36,7 @@ export function RoundCard({ round }: { round: Round }) {
         <blockquote className="mt-1 border-l-2 border-accent pl-4 font-display text-lg">{round.sampleQuestion}</blockquote>
       </div>
       <a href={LEGACY_ROUTES.startInterview} className={`${secondaryButton} mt-6 self-start`}>
-        Start this round
+        Start an interview
       </a>
     </article>
   );
