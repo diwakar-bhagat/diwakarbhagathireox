@@ -135,11 +135,8 @@ function InterviewHistory() {
             if (getActiveInterviewClientId() === interviewId) {
                 clearInterviewClientState()
             }
-            if (userData && Number.isFinite(Number(result?.data?.creditsLeft))) {
-                dispatch(setUserData({
-                    ...userData,
-                    credits: Number(result.data.creditsLeft),
-                }))
+            if (userData && result?.data?.entitlement) {
+                dispatch(setUserData({ ...userData, entitlement: result.data.entitlement }))
             }
             setDeleteTarget(null)
         } catch (error) {

@@ -21,6 +21,7 @@ import { useNavigate } from 'react-router-dom';
 import { auth } from '../utils/firebase';
 import DebugPanel from './DebugPanel';
 import { clearInterviewClientState } from '../utils/interviewSessionReset';
+import { useSignInThen } from '../hooks/useSignInThen';
 
 function Step1SetUp({ onStart }) {
     const { userData } = useSelector((state) => state.user);
@@ -43,6 +44,8 @@ function Step1SetUp({ onStart }) {
 
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
+    const [needsPass, setNeedsPass] = useState(false);
+    const { requireSignIn, authModal } = useSignInThen();
     const [blockingSessionId, setBlockingSessionId] = useState("");
     const [lastApiStatus, setLastApiStatus] = useState("idle");
     const hasValidatedSessionStateRef = useRef(false);
@@ -114,12 +117,14 @@ function Step1SetUp({ onStart }) {
         };
     }, [userData]);
 
-    const handleUploadResume = async () => {
+    // Browsing is open; sign-in is asked for only when the user adds their own
+    // resume or job description, and the action continues after sign-in.
+    const handleUploadResume = () => {
         if (!resumeFile || analyzingResume) return;
-        if (!userData && !auth.currentUser) {
-            navigate("/auth", { state: { from: "/interview" } });
-            return;
-        }
+        requireSignIn(uploadResume);
+    };
+
+    const uploadResume = async () => {
 
         setErrorMessage("");
         setLastApiStatus("resume:pending");
@@ -148,8 +153,12 @@ function Step1SetUp({ onStart }) {
         }
     };
 
-    const handleAnalyzeJd = async () => {
+    const handleAnalyzeJd = () => {
         if ((!jdText && !jdFile) || analyzingJd) return;
+        requireSignIn(analyzeJd);
+    };
+
+    const analyzeJd = async () => {
 
         setErrorMessage("");
         setLastApiStatus("jd:pending");
@@ -204,15 +213,15 @@ function Step1SetUp({ onStart }) {
         }
     };
 
-    const handleStart = async () => {
-        if (!userData && !auth.currentUser) {
-            navigate("/auth", { state: { from: "/interview" } });
-            return;
-        }
+    const handleStart = () => {
         if (!role || !resumeAnalysis) return;
+        requireSignIn(startInterview);
+    };
 
-        // No frontend pre-check — the backend is the single source of truth
+    const startInterview = async () => {
+        // No frontend pre-check: the backend decides whether the user can start.
         setErrorMessage("");
+        setNeedsPass(false);
         setLastApiStatus("start:pending");
         setLoading(true);
         await yieldToBrowser();
@@ -234,10 +243,8 @@ function Step1SetUp({ onStart }) {
             const result = await axios.post(ServerUrl + "/api/interview/generate-questions", payload, { withCredentials: true });
             setLastApiStatus("start:200");
 
-            if (result.data?.user) {
-                dispatch(setUserData(result.data.user));
-            } else if (result.data?.creditsLeft !== undefined) {
-                dispatch(setUserData({ ...userData, credits: result.data.creditsLeft }));
+            if (result.data?.entitlement) {
+                dispatch(setUserData({ ...userData, entitlement: result.data.entitlement }));
             }
             setLoading(false);
             onStart(result.data);
@@ -246,6 +253,13 @@ function Step1SetUp({ onStart }) {
             setLastApiStatus(`start:${status}`);
             const backendError = error?.response?.data?.error;
             const blockingId = error?.response?.data?.interviewId;
+
+            if (status === 402) {
+                setErrorMessage(error?.response?.data?.message || "You've used your free interviews.");
+                setNeedsPass(true);
+                setLoading(false);
+                return;
+            }
 
             // If backend says there's an existing session, offer inline clear-and-retry
             if (status === 409 && backendError === "EXISTING_SESSION" && blockingId) {
@@ -519,9 +533,20 @@ function Step1SetUp({ onStart }) {
                         {resumeAnalysis && <span className="text-sm font-medium text-[#8B5CF6] flex items-center gap-1"><FaCheckCircle /> Resume Linked</span>}
                     </div>
 
+                    {authModal}
+
                     {errorMessage && (
                         <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                             <p>{errorMessage}</p>
+                            {needsPass && (
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/pricing")}
+                                    className="mt-2 font-semibold underline underline-offset-2"
+                                >
+                                    See passes
+                                </button>
+                            )}
                             {blockingSessionId && (
                                 <button
                                     type="button"
