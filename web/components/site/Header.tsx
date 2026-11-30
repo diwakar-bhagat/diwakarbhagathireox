@@ -4,15 +4,13 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { LEGACY_ROUTES, type NavLink } from "@/lib/site";
+import { primaryButton } from "@/components/ui/styles";
 
 const LINKS: NavLink[] = [
   { label: "Rounds", href: "/#rounds" },
   { label: "Pricing", href: LEGACY_ROUTES.pricing },
   { label: "Sign in", href: LEGACY_ROUTES.signIn },
 ];
-
-const primaryClass =
-  "inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-ink";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -30,7 +28,7 @@ export function Header() {
               {link.label}
             </a>
           ))}
-          <a href={LEGACY_ROUTES.startInterview} className={primaryClass}>
+          <a href={LEGACY_ROUTES.startInterview} className={primaryButton}>
             Start a free interview
           </a>
         </nav>
@@ -60,7 +58,7 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <a href={LEGACY_ROUTES.startInterview} className={`${primaryClass} mt-4 w-full`}>
+        <a href={LEGACY_ROUTES.startInterview} className={`${primaryButton} mt-4 w-full`}>
           Start a free interview
         </a>
       </nav>
