@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# playwright
+/e2e/__screenshots__/
+/test-results/
+/playwright-report/
