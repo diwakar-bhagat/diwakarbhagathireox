@@ -1,7 +1,7 @@
 import { ROUNDS } from "./catalog";
 
 // The name in the logo, page titles and search results. Sentences use the short form, hireox.
-export const SITE_NAME = "hireox.ai";
+export const SITE_NAME = "hireox";
 
 export const REPOSITORY = "https://github.com/diwakar-bhagat/diwakarbhagathireox";
 

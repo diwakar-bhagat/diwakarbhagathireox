@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { readColorTokens } from "@/lib/contrast";
 import { SITE_NAME } from "@/lib/site";
 
-export const alt = "hireox.ai: show your work before the interview.";
+export const alt = "hireox: show your work before the interview.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

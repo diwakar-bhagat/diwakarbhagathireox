@@ -7,14 +7,14 @@ afterEach(() => vi.unstubAllEnvs());
 describe("search data", () => {
   it("gives a page its own address, title and picture for search and shared links", () => {
     const seo = pageSeo({ title: "Open work", description: "Issues.", path: "/open-work" });
-    expect(seo.title).toBe("Open work · hireox.ai");
+    expect(seo.title).toBe("Open work · hireox");
     expect(seo.alternates?.canonical).toBe("/open-work");
-    expect(seo.openGraph).toMatchObject({ url: "/open-work", siteName: "hireox.ai", images: ["/opengraph-image"] });
+    expect(seo.openGraph).toMatchObject({ url: "/open-work", siteName: "hireox", images: ["/opengraph-image"] });
   });
 
   it("names the site and connects it to every one of Diwakar's profiles", () => {
     const [organization, website] = siteGraph()["@graph"];
-    expect(website).toMatchObject({ name: "hireox.ai" });
+    expect(website).toMatchObject({ name: "hireox" });
     expect(organization.member?.sameAs).toEqual(DIWAKAR_PROFILES.map((p) => p.href));
   });
 

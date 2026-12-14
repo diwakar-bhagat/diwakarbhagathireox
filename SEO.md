@@ -1,0 +1,48 @@
+# SEO.md
+
+Read this before changing a page, title, link or anything a search engine reads. `CLAUDE.md` still decides the copy and `DESIGN.md` the looks.
+
+**The goal:** someone who searches "hireox" finds hireox.in first, and someone who wants to show their code to an interviewer finds the proof report. Nobody can promise a position, so never write one down as certain.
+
+## The name
+
+Write `hireox`, one word, lowercase, everywhere: the site, GitHub, LinkedIn, the portfolio and posts. One spelling and one address (https://hireox.in) put every mention behind the same result. Similar names exist (HireVox, Hirex), so a second spelling costs more than it looks.
+
+## One phrase per page
+
+The phrase goes in the title, the `h1` or the first paragraph, and the link text that points to the page. Two pages never target the same phrase.
+
+| Page | The search it answers |
+| --- | --- |
+| `/` | hireox; turn your GitHub into proof of work |
+| `/proof` | proof report from GitHub, LeetCode and Codeforces |
+| `/open-work` | open issues in YC open-source projects |
+| `/assignments` | coding assignments with real bugs to fix |
+| `/assignments/agent-loop` | AI engineering take-home assignment |
+| `/assignments/webhook-delivery` | backend take-home assignment, webhooks exactly once |
+| `/assignments/ledger-import` | data engineering take-home assignment |
+| `/rounds/hr`, `/rounds/technical` | mock interview questions for that round |
+| `/about` | who builds hireox |
+
+## Every page
+
+- [ ] Built with `pageSeo()` in `web/lib/seo.ts`: own title, description, canonical address and sharing picture
+- [ ] Title has the searched words first; description is one true sentence under 160 characters
+- [ ] One `h1`, and nothing in the structured data that the page doesn't show
+- [ ] Listed in `web/app/sitemap.ts` and linked from at least one other page
+- [ ] An address that doesn't exist answers 404 (`web/lib/rewrites.ts`)
+
+After a release that adds or changes pages, run `node scripts/indexnow.mjs` in `web/`. It tells Bing, Yandex, Naver and Seznam. Google has no such button: use URL Inspection in Search Console.
+
+## Never
+
+- Invented numbers, reviews, customers or partners
+- The same page copied with a different city or job title in it
+- Bought links, link swaps or comments left only for a link
+
+## Next, in order
+
+1. Search Console: add hireox.in, verify, submit `https://hireox.in/sitemap.xml`, request indexing of `/` and `/proof`. Only Diwakar can do this. The code goes in `GOOGLE_SITE_VERIFICATION` on Vercel.
+2. Link to hireox.in from LinkedIn, X, GitHub and Reddit profiles.
+3. Write one post about something only hireox knows, such as what sorting evidence by who checked it showed on real profiles. Link to `/proof`.
+4. A month after indexing, read the searches in Search Console and improve the page that is closest to page one.

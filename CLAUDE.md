@@ -8,6 +8,7 @@ Proof before the interview. Students enter their public GitHub, Codeforces, Leet
 - `web/` Next.js App Router client (TypeScript), replacing `client/` (Vite, legacy, being retired).
 - `server/` Express + MongoDB API. Interview logic lives in `server/pipeline/` stages.
 - Visual design: `DESIGN.md`. Read it before changing any screen.
+- Search: `SEO.md`. Read it before changing a page, title, link or anything search engines read.
 - Product design: `docs/superpowers/specs/2026-11-30-hireox-rebuild-design.md`.
 
 ---
@@ -60,7 +61,7 @@ A feature is done only when its UI, API integration, all data states (loading, e
 **Banned words and patterns:** "AI-powered", "revolutionary", "seamless", "unlock", "supercharge", "leverage", "next-level", "game-changer", "cutting-edge", "elevate", "empower", "effortless", "in today's fast-paced world", "Cooked by", rhetorical questions as headlines, exclamation marks in UI, Title Case Headlines.
 
 **Rules**
-- The name is `hireox.ai` in the logo, page titles and search data (`SITE_NAME` in `web/lib/site.ts`), and `hireox` in sentences, commands and package names. Always lowercase, even at the start of a sentence. `check:slop` rejects any other spelling.
+- The name is `hireox` everywhere: logo, page titles, search data (`SITE_NAME` in `web/lib/site.ts`), sentences and commands. One spelling, matching the address hireox.in. Always lowercase, even at the start of a sentence. `check:slop` rejects any other spelling.
 - Headlines are plain sentences that say what happens. "Every question comes from your resume", not "Intelligent Question Generation".
 - Numbers are real and sourced. A count on the site comes from the database or is not shown. No "10,000+", no "trusted by" without permission.
 - Testimonials only from real hireox users who agreed in writing to be quoted. None from other products, ever.

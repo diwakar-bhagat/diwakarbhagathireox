@@ -34,12 +34,12 @@ describe("footerColumns", () => {
 
 describe("footerLegalLine", () => {
   it("is only the copyright by default", () => {
-    expect(footerLegalLine({ year: 2026 })).toEqual(["© 2026 hireox.ai"]);
+    expect(footerLegalLine({ year: 2026 })).toEqual(["© 2026 hireox"]);
   });
 
   it("adds the entity and email when set", () => {
     expect(footerLegalLine({ year: 2026, legalEntity: "Acme LLP", supportEmail: "help@x.in" })).toEqual([
-      "© 2026 hireox.ai",
+      "© 2026 hireox",
       "Acme LLP",
       "help@x.in",
     ]);

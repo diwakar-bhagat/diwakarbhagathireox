@@ -1,48 +1,44 @@
 """Draws the README's animated pictures. Run: python3 .github/readme/build.py
-GitHub runs no scripts in an image, so all motion is CSS inside the SVG. The coin is the letter from
-web/components/site/Logo.tsx cut out of stacked discs; the terminal text is real output of web/public/hireox.mjs."""
-import math, re
+GitHub runs no scripts in an image, so all motion is CSS inside the SVG. The coin is
+coin.webp, filmed from the site's own renderer; the terminal text is real output of web/public/hireox.mjs."""
+import base64, math, re
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
-STROKES = re.findall(r'"(M[^"]+)"', (ROOT / "web/components/site/Logo.tsx").read_text())
 PROJECTS = re.findall(r'name: "([^"]+)", batch: "([^"]+)"', (ROOT / "web/lib/proof/projects.ts").read_text())
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "'SF Mono',ui-monospace,Menlo,Consolas,monospace"
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
-def coin(cx, cy, r):
-    """Discs stacked through the coin's thickness. Each slides by depth*sin and narrows by cos, which is a turning solid."""
-    layers, half, steps = 13, 5.5, 24
-    css, art = [], []
-    for i in range(layers):
-        depth = -half + 2 * half * i / (layers - 1)
-        frames = []
-        for k in range(steps + 1):
-            turn = -math.pi / 2 + math.pi * k / steps
-            frames.append(f"{100*k/steps:.2f}%{{transform:rotate(17deg) translateX({depth*math.sin(turn):.2f}px) scaleX({max(math.cos(turn), .02):.3f}) rotate(-17deg)}}")
-        css.append(f"@keyframes c{i}{{{''.join(frames)}}}.c{i}{{animation:c{i} 8s linear infinite -4s}}")
-        metal = "#e9e7e2" if i == layers - 1 else ("#aaa8a3" if i == layers - 2 else "#5d5c59")
-        art.append(f'<g class="c{i}"><circle r="30" fill="{metal}" mask="url(#cut)"/></g>')
-    css.append("@keyframes sheen{0%,100%{opacity:.75}50%{opacity:.1}}.sheen{animation:sheen 8s linear infinite -4s}")
-    letter = "".join(f'<path d="{d}"/>' for d in STROKES)
-    defs = (f'<mask id="cut" maskUnits="userSpaceOnUse" x="-32" y="-32" width="64" height="64"><circle r="31" fill="#fff"/>'
-            f'<g transform="translate(-22 -23)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{letter}</g></mask>')
-    shade = f'<g class="c{layers-1}"><circle class="sheen" r="30" fill="#55534f" mask="url(#cut)"/></g>'
-    return "".join(css), defs, f'<g transform="translate({cx} {cy}) scale({r/30})">{"".join(art)}{shade}</g>'
+def coin(cx, cy, size):
+    """The site's own coin, filmed for one turn: 36 pictures side by side in coin.webp, shown one at a time. The drift is
+    driftOfCoin in web/components/coin/orbit.ts."""
+    frames, side = 36, 300
+    radius = size * .92 / 2
+    drift = []
+    for k in range(frames + 1):
+        turn = 2 * math.pi * k / frames + .13
+        x, y = .27 * math.cos(turn) * radius, -.27 * math.cos(math.radians(47)) * math.sin(turn) * radius
+        drift.append(f"{100*k/frames:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px)}}")
+    css = (f"@keyframes turn{{to{{transform:translateX(-{frames*side}px)}}}}.turn{{animation:turn 15s steps({frames}) infinite}}"
+           f"@keyframes drift{{{''.join(drift)}}}.drift{{animation:drift 15s linear infinite}}")
+    film = base64.b64encode((HERE / "coin.webp").read_bytes()).decode()
+    art = (f'<g class="drift"><svg x="{cx-size/2}" y="{cy-size/2}" width="{size}" height="{size}" viewBox="0 0 {side} {side}">'
+           f'<image class="turn" width="{frames*side}" height="{side}" href="data:image/webp;base64,{film}"/></svg></g>')
+    return css, art
 
 
 def hero():
-    css, defs, art = coin(600, 150, 84)
+    css, art = coin(600, 150, 226)
     names = "".join(f'<tspan fill="#f5f3ef" font-weight="600">{escape(n)}</tspan><tspan fill="#969490" font-size="15" dx="8">YC {b}</tspan><tspan dx="34"> </tspan>' for n, b in PROJECTS)
     width = 4300
     row = f'<text y="0" font-size="23" textLength="{width-60}">{names}</text>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="hireox. Show your work before the interview.">
 <style>{css}text{{font-family:{SANS}}}.row{{animation:row 80s linear infinite}}@keyframes row{{to{{transform:translateX(-{width}px)}}}}.up{{animation:up .9s cubic-bezier(.16,1,.3,1) both}}@keyframes up{{from{{opacity:0;transform:translateY(20px)}}}}{STILL}</style>
-<defs>{defs}<linearGradient id="edge"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="box"><rect width="1200" height="560" rx="24"/></clipPath></defs>
+<defs><linearGradient id="edge"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#000" stop-opacity="0"/><stop offset=".92" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><clipPath id="box"><rect width="1200" height="560" rx="24"/></clipPath></defs>
 <g clip-path="url(#box)"><rect width="1200" height="560" fill="#000"/>{art}
 <g class="up"><text x="600" y="338" text-anchor="middle" fill="#f5f3ef" font-size="66" font-weight="700" letter-spacing="-2.6">Show your work</text><text x="600" y="408" text-anchor="middle" fill="#f5f3ef" font-size="66" font-weight="700" letter-spacing="-2.6">before the interview.</text></g>
 <path d="M0 462H1200" stroke="#232326"/><g transform="translate(40 519)"><g class="row">{row}<g transform="translate({width} 0)">{row}</g></g></g><rect y="470" width="1200" height="88" fill="url(#edge)"/></g></svg>'''

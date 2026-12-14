@@ -20,7 +20,7 @@ describe("Footer", () => {
 
   it("shows only the copyright in the legal line by default", () => {
     render(<Footer year={2026} />);
-    expect(screen.getByTestId("legal-line")).toHaveTextContent(/^© 2026 hireox\.ai$/);
+    expect(screen.getByTestId("legal-line")).toHaveTextContent(/^© 2026 hireox$/);
   });
 
   it("links Contact when a support email is set", () => {

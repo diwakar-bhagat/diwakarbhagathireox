@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://hireox.in"><img src=".github/readme/hero.svg" width="100%" alt="hireox. Show your work before the interview. A steel coin with the Hindi letter ha cut through it turns above the names of open-source projects to contribute to."></a>
+  <a href="https://hireox.in"><img src=".github/readme/hero.svg" width="100%" alt="hireox. Show your work before the interview. A steel coin engraved with a many-armed Hermes tumbles above the names of open-source projects to contribute to."></a>
 </p>
 
 <p align="center">
