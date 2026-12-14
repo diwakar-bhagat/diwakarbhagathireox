@@ -1,6 +1,7 @@
 // The coin's turning, as plain numbers. Time goes in as seconds, so a 30 Hz and a 120 Hz screen show the same coin.
 
-export const CRUISE = (2 * Math.PI) / 16;
+// Filmed on bluorng's coin at 60 frames a second: a turn takes 15 seconds.
+export const CRUISE = (2 * Math.PI) / 15;
 const SETTLE_PER_SECOND = 1.4;
 const FASTEST = 14;
 const FLICK_WINDOW_MS = 80;
@@ -37,14 +38,8 @@ export function release(spin: Spin, touches: Touch[], at: number, radius: number
   return { ...spin, speed, direction: speed < 0 ? -1 : speed > 0 ? 1 : spin.direction };
 }
 
-// ha reads backwards from behind. The coin is only ever drawn within a quarter turn of facing you: at the instant it is
-// edge-on and the letter can't be seen, the far face takes over as the near one.
-export function facing(angle: number): number {
-  const half = Math.PI;
-  return angle - half * Math.round(angle / half);
-}
+const LINGER = 0.35;
 
-const LINGER = 0.6;
-
-// For coins a few millimetres wide: slower while the letter faces you, quicker while the coin is a thin line.
-export const lingering = (angle: number): number => facing(angle) - (LINGER / 2) * Math.sin(2 * angle);
+// For coins a few millimetres wide: slower while a face is turned to you, quicker while the coin is a thin line. There
+// are two faces, so it happens twice a turn.
+export const lingering = (angle: number): number => angle - LINGER * Math.sin(2 * angle);

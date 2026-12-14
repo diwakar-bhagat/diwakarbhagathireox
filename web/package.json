@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:cli": "node scripts/build-cli.mjs",
-    "build:coin": "${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender} --background --factory-startup --python-exit-code 1 --python tools/coin/coin.py",
+    "build:coin": "node tools/coin/stills.mjs",
     "predev": "npm run build:cli",
     "dev": "next dev --webpack",
     "prebuild": "npm run build:cli",

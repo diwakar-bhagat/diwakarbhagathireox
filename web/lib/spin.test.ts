@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CRUISE, dragBy, facing, lingering, release, restingSpin, turn, type Spin } from "./spin";
+import { CRUISE, dragBy, lingering, release, restingSpin, turn, type Spin } from "./spin";
 
 const play = (from: Spin, hertz: number, seconds: number) => {
   let spin = from;
@@ -49,30 +49,20 @@ describe("dragging", () => {
   });
 });
 
-describe("facing", () => {
-  it("never turns the letter's back to the reader", () => {
-    for (let angle = -20; angle < 20; angle += 0.01) expect(Math.cos(facing(angle))).toBeGreaterThanOrEqual(-1e-9);
-  });
-
-  it("changes over only when the coin is edge-on", () => {
-    expect(facing(Math.PI / 2 - 0.001)).toBeCloseTo(Math.PI / 2 - 0.001);
-    expect(facing(Math.PI / 2 + 0.001)).toBeCloseTo(-Math.PI / 2 + 0.001);
-  });
-});
-
 describe("lingering", () => {
-  const share = (shown: (angle: number) => number) => {
-    let thin = 0;
-    for (let i = 0; i < 1000; i++) if (Math.abs(shown((Math.PI * i) / 1000)) > 1.1) thin++;
-    return thin / 1000;
+  // A coin within 30 degrees of a quarter turn is seen nearly edge-on (components/coin/orbit.ts).
+  const thin = (shown: (angle: number) => number) => {
+    let count = 0;
+    for (let i = 0; i < 1000; i++) if (Math.abs(Math.cos(shown((2 * Math.PI * i) / 1000))) < 0.5) count++;
+    return count / 1000;
   };
 
-  it("cuts the time a small coin is too thin to read by a third", () => {
-    expect(share(lingering)).toBeLessThan((share(facing) * 2) / 3);
+  it("cuts by a third or more the time a small coin is too thin to read", () => {
+    expect(thin(lingering)).toBeLessThan(thin((angle) => angle) * 0.7);
   });
 
-  it("never turns back, and still changes over edge-on", () => {
-    for (let angle = -1.5; angle < 1.5; angle += 0.01) expect(lingering(angle + 0.01)).toBeGreaterThan(lingering(angle));
-    expect(lingering(Math.PI / 2 - 1e-6)).toBeCloseTo(Math.PI / 2, 4);
+  it("never turns back, and a whole turn is still a whole turn", () => {
+    for (let angle = -7; angle < 7; angle += 0.01) expect(lingering(angle + 0.01)).toBeGreaterThan(lingering(angle));
+    expect(lingering(2 * Math.PI)).toBeCloseTo(2 * Math.PI);
   });
 });

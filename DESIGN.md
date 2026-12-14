@@ -46,7 +46,7 @@ Sizes are `text-hero`, `text-title`, `text-statement` and `text-lede`, plus Tail
 | What | How | Why |
 |---|---|---|
 | Orb | WebGL points. Position follows scroll. | Shows who is speaking and gets out of the way |
-| Coin | WebGL, one turn in 16 seconds; can be thrown | It is the logo, and it is worth picking up |
+| Coin | WebGL, one turn in 15 seconds; can be thrown | It is the logo, and it is worth picking up |
 | Headings | Rise, tied to scroll, with a blur on wide screens | Marks a new act |
 | Pinned acts | Steps change at scroll points; clicking a step goes to it | One idea at a time |
 | Deck | 220ms, `ease-card` | The card you pick comes forward |
@@ -75,13 +75,18 @@ hiregram's testimonials, user numbers, rating, partner logos, name, logo and "Sa
 
 ## Logo
 
-A steel coin with the Hindi letter ह cut right through it: the first sound of the name, and the start of हल, "solution". The letter is written with one round pen in three strokes; the top line rises to the right and the tail flicks up. The idea of a turning coin with the mark cut out comes from bluorng, our sister company; the coin, the letter and the code are ours.
+A steel coin with an engraving struck into both faces: a figure in a winged helmet with many arms, each hand holding a bundle of threads, in front of lightning and a circle of rays. The idea of a turning coin comes from bluorng, our sister company.
 
-- **One source.** `web/components/site/Logo.tsx` holds the strokes and the coin's size. `web/tools/coin/coin.py` models the coin from them in Blender (`npm run build:coin`) and writes `components/coin/coin.bin`, 60 KB. A test pushes a needle through the letter to check it is really hollow.
-- **Sizes.** 40px beside the name in the header, 36px in the footer, 96 to 144px in the hero (17% of the screen's height).
-- **Turning.** One turn takes 16 seconds about an axis that leans 17°. It starts from rest, facing you, exactly where the flat logo was. The hero coin can be dragged and thrown: it keeps the finger's speed, then settles back, turning the way it was thrown.
-- **Always readable.** A letter cut through a coin reads backwards from behind. At the instant the coin is edge-on, the far face takes over as the near one, so ह is never mirrored. Small coins turn slower while facing you and faster while they are a thin line.
-- **Flat version.** Shown before the steel one loads, without WebGL, in the badge, in the sharing picture and as the app icon (on black, with a slightly heavier pen so it holds at 16px).
+The artwork is Nous Research's key art for Hermes Agent. The project owner confirmed on 2026-12-14 that we have their permission to use it. The written permission isn't kept in this repository.
+
+- **Relief.** `web/tools/coin/relief.py` gives every arm, the body, the wings, the helmet and the face its own rounded height, then adds the folds and muscles the engraver drew. It writes `volume.webp` (77 KB, the shape) and `lines.webp` (233 KB, the lines). The figure stands out by a tenth of the face's radius.
+- **Struck, not stuck on.** The face is sunk below a raised rim. For each pixel the shader follows your line of sight down to the carving, so near arms cover far ones as the coin turns. Every engraved line is its own small ridge. The edge is grooved.
+- **Shadow.** One lamp, low and to the left, that stays put. From each point the shader follows a line to the lamp, and whatever stands in the way throws its shadow. The shadows move as the coin turns, and soften the further they fall. A weaker light from the right keeps the coin clear of the black page.
+- **Shine.** The steel mirrors a studio with three softboxes (`studio.webp`, 3 KB, our own Blender render). Hollows are darker, like old silver.
+- **Turn.** Once in 15 seconds, the speed of bluorng's coin, about its own upright line, seen from a little above and tipped so that it crosses edge-on at a slant. Both faces come round. Source: `web/components/coin/orbit.ts`.
+- **Sizes.** 40px beside the name in the header, 36px in the footer, 96 to 208px in the hero (24% of the screen's height), large enough to see the carving. Coins under 50px, the badge and the icons show only the head, with the lines behind it smoothed away. Small coins also linger while a face is turned to you.
+- **By hand.** The hero coin can be dragged and thrown: it keeps the finger's speed, then settles back, turning the way it was thrown.
+- **Flat version.** Two stills of the same coin, taken by `npm run build:coin`. Shown before the steel one loads, without WebGL, in the badge, in the sharing picture and as the app icons.
 
 ## Badge
 

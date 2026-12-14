@@ -14,12 +14,12 @@ export function Coin({ className, loose = false }: { className: string; loose?: 
     <span aria-hidden className={`relative block shrink-0 ${className}`}>
       <canvas
         ref={ref}
-        className={`peer absolute inset-0 size-full opacity-0 data-ready:opacity-100 ${
+        className={`peer absolute inset-0 size-full opacity-0 transition-opacity duration-300 data-ready:opacity-100 ${
           loose ? "cursor-grab touch-pan-y rounded-full active:cursor-grabbing" : "pointer-events-none"
         }`}
         {...(loose && { onPointerDown: hold, onPointerMove: drag, onPointerUp: letGo, onPointerCancel: letGo })}
       />
-      <Logo className="pointer-events-none size-full peer-data-ready:opacity-0" />
+      <Logo large={loose} className="pointer-events-none size-full peer-data-ready:opacity-0 peer-data-ready:delay-300 peer-data-ready:transition-opacity peer-data-ready:duration-0" />
     </span>
   );
 }

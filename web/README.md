@@ -23,10 +23,16 @@ Set `GITHUB_TOKEN` on the server, with no scopes. Without it GitHub allows 60 re
 
 ## The coin
 
-The logo is a 3D model, built from the strokes in `components/site/Logo.tsx`. After changing them, with Blender 4.5 installed:
+The logo is a steel coin with an engraving struck into both faces. Its light and shadow are worked out in `components/coin/shaders.ts` from two pictures, `volume.webp` (the shape) and `lines.webp` (the engraver's lines). To sculpt them again you need numpy, ffmpeg and the engraving, which isn't in this repository:
+
+```bash
+python3 tools/coin/relief.py <engraving>
+```
+
+After any change to the relief, the shader or the light, take the still pictures and icons again:
 
 ```bash
 npm run build:coin
 ```
 
-It rewrites `components/coin/coin.bin`. Set `BLENDER` if Blender isn't in `/Applications`.
+`tools/coin/studio.py` renders `studio.webp`, the room the steel mirrors, with Blender 4.5.

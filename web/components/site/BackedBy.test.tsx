@@ -6,6 +6,6 @@ describe("BackedBy", () => {
   it("credits contributors next to our own mark", () => {
     const { container } = render(<BackedBy />);
     expect(container).toHaveTextContent(/^Backed by contributors$/);
-    expect(container.querySelectorAll("svg path")).toHaveLength(3);
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("head");
   });
 });

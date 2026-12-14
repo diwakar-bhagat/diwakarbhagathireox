@@ -1,14 +1,11 @@
 import type { PointerEvent } from "react";
 import { COIN_FILL } from "@/components/site/Logo";
 import { isPaused, onPausedChange } from "@/lib/motion";
-import { dragBy, facing, lingering, release, restingSpin, turn, type Spin, type Touch } from "@/lib/spin";
-import { readCoin } from "./mesh";
-import { createCoinRenderer, type CoinRenderer } from "./renderer";
+import { dragBy, lingering, release, restingSpin, turn, type Spin, type Touch } from "@/lib/spin";
+import { createCoinRenderer, HEAD, WHOLE, type CoinRenderer } from "./renderer";
 
-// Brighter than --color-steel because the shader darkens it; straight on, the two match.
-const STEEL: [number, number, number] = [1, 0.985, 0.955];
-// With motion off the coin holds this angle, where its thickness and the cut both show.
-const STILL_ANGLE = -0.42;
+// With motion off the coin holds this angle, where its edge and the figure both show.
+const STILL_ANGLE = -0.6;
 const LONGEST_STEP_S = 0.1;
 
 // A loose coin is big enough to read at any angle, and has to follow the finger exactly.
@@ -29,7 +26,8 @@ const isStill = () => isPaused() || reduced().matches;
 function paint(): void {
   for (const seat of seats.values()) {
     if (!seat.visible || !coin) continue;
-    coin.drawInto(seat.pen, seat.loose ? facing(spin.angle) : lingering(spin.angle));
+    if (seat.loose) coin.drawInto(seat.pen, spin.angle, WHOLE);
+    else coin.drawInto(seat.pen, lingering(spin.angle), HEAD);
     seat.canvas.dataset.ready = "";
   }
 }
@@ -53,10 +51,25 @@ function update(): void {
   frame = requestAnimationFrame(loop);
 }
 
+// Pixels as they are in the file: the volume's are directions and heights, not colours. Flipped so that up in the
+// picture is up for WebGL.
+async function picture(file: URL): Promise<ImageBitmap> {
+  const response = await fetch(file);
+  if (!response.ok) throw new Error(`${file.pathname}: HTTP ${response.status}`);
+  return createImageBitmap(await response.blob(), {
+    imageOrientation: "flipY",
+    colorSpaceConversion: "none",
+    premultiplyAlpha: "none",
+  });
+}
+
 async function load(): Promise<void> {
-  const response = await fetch(new URL("./coin.bin", import.meta.url));
-  if (!response.ok) throw new Error(`coin.bin: HTTP ${response.status}`);
-  coin = createCoinRenderer(readCoin(await response.arrayBuffer()), COIN_FILL, STEEL);
+  const [studio, volume, lines] = await Promise.all([
+    picture(new URL("./studio.webp", import.meta.url)),
+    picture(new URL("./volume.webp", import.meta.url)),
+    picture(new URL("./lines.webp", import.meta.url)),
+  ]);
+  coin = createCoinRenderer({ studio, volume, lines }, COIN_FILL);
   update();
 }
 

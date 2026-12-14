@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Logo } from "@/components/site/Logo";
 import { readColorTokens } from "@/lib/contrast";
 
 export const alt = "hireox: show your work before the interview.";
@@ -10,6 +9,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   const c = readColorTokens(readFileSync(join(process.cwd(), "app/tokens.css"), "utf8"));
+  const coin = `data:image/png;base64,${readFileSync(join(process.cwd(), "app/apple-icon.png"), "base64")}`;
   return new ImageResponse(
     (
       <div
@@ -25,7 +25,7 @@ export default function Image() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 44, fontWeight: 700 }}>
-          <Logo size={84} metal={c["steel"]} hole={c["paper"]} />
+          <img alt="" src={coin} width={96} height={96} />
           hireox
         </div>
         <div style={{ fontSize: 84, lineHeight: 1.05, maxWidth: 960 }}>Show your work before the interview.</div>
