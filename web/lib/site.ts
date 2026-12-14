@@ -1,5 +1,10 @@
 import { ROUNDS } from "./catalog";
 
+// The name in the logo, page titles and search results. Sentences use the short form, hireox.
+export const SITE_NAME = "hireox.ai";
+
+export const REPOSITORY = "https://github.com/diwakar-bhagat/diwakarbhagathireox";
+
 // Routes still served by the legacy Vite client through the fallback rewrite.
 export const LEGACY_ROUTES = {
   startInterview: "/interview",
@@ -18,6 +23,15 @@ export const closedRedirects = () =>
   INTERVIEWS_OPEN ? [] : LEGACY_PATHS.map((path) => ({ source: `${path}/:rest*`, destination: "/practice", permanent: false }));
 
 export type NavLink = { label: string; href: string };
+// Diwakar's own public profiles, as linked from diwakarbhagat.com.
+export const DIWAKAR_PROFILES: readonly NavLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/diwakarbhagat" },
+  { label: "X", href: "https://x.com/Diwakarjiii" },
+  { label: "GitHub", href: "https://github.com/diwakar-bhagat" },
+  { label: "Reddit", href: "https://www.reddit.com/user/D_SLimSHady/" },
+  { label: "Portfolio", href: "https://diwakarbhagat.com" },
+];
+
 export type FooterColumn = { title: string; links: NavLink[] };
 
 export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
@@ -32,7 +46,7 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
       title: "Proof",
       links: [
         { label: "Proof report", href: "/proof" },
-        { label: "Assignments", href: "/#assignments" },
+        { label: "Assignments", href: "/assignments" },
         { label: "Open work", href: "/open-work" },
       ],
     },
@@ -45,11 +59,12 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
       ],
     },
     { title: "Company", links: company },
+    { title: "Diwakar Bhagat", links: [...DIWAKAR_PROFILES] },
   ];
 }
 
 export function footerLegalLine(opts: { year: number; legalEntity?: string; supportEmail?: string }): string[] {
-  const parts = [`© ${opts.year} hireox`];
+  const parts = [`© ${opts.year} ${SITE_NAME}`];
   if (opts.legalEntity) parts.push(opts.legalEntity);
   if (opts.supportEmail) parts.push(opts.supportEmail);
   return parts;

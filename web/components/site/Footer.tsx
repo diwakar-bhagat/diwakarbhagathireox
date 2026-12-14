@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerColumns, footerLegalLine } from "@/lib/site";
+import { footerColumns, footerLegalLine, SITE_NAME } from "@/lib/site";
 import { wrap } from "@/components/ui/styles";
 import { Coin } from "@/components/coin/Coin";
 import { BackedBy } from "./BackedBy";
@@ -15,12 +15,12 @@ export function Footer({ year, supportEmail, legalEntity }: FooterProps) {
 
   return (
     <footer className="relative overflow-hidden border-t border-rule bg-paper">
-      <div className={`${wrap} grid gap-x-8 gap-y-12 pb-14 pt-16 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]`}>
-        <div className="flex flex-col gap-8 sm:col-span-3 lg:col-span-1">
+      <div className={`${wrap} grid gap-x-8 gap-y-12 pb-14 pt-16 grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]`}>
+        <div className="flex flex-col gap-8 col-span-full lg:col-span-1">
           <div>
             <Link href="/" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
               <Coin className="-ml-0.5 size-9" />
-              hireox
+              {SITE_NAME}
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-muted">
               Show your work before the interview. Every line in a proof report links to where it came from.

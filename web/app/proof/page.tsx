@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { HandleForm } from "@/components/proof/HandleForm";
 import { ProofReport } from "@/components/proof/ProofReport";
 import { ReportSkeleton } from "@/components/proof/ReportSkeleton";
+import { JsonLd } from "@/components/site/JsonLd";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 import { page } from "@/components/ui/styles";
 import { readHandles } from "@/lib/proof/handles";
 import { buildReport } from "@/lib/proof/report";
 import { SOURCES, type Handles, type Source } from "@/lib/proof/types";
+import { pageSeo, reportGraph } from "@/lib/seo";
 import { webEnv } from "@/lib/proof/web-env";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -25,8 +27,11 @@ async function readSearch(searchParams: Search) {
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const asked = Object.keys(await readSearch(searchParams)).length > 0;
   return {
-    title: "Proof report · hireox",
-    description: "Turn your public GitHub, Codeforces, LeetCode and Stack Overflow into one report where every line has a link.",
+    ...pageSeo({
+      title: "Free proof report from GitHub, LeetCode and Codeforces",
+      description: "Turn your public GitHub, Codeforces, LeetCode and Stack Overflow into one free report where every line has a link and shows who checked it.",
+      path: "/proof",
+    }),
     // A report is about a person. It's theirs to share, not for search engines to list.
     robots: asked ? { index: false } : undefined,
   };
@@ -44,6 +49,7 @@ export default async function ProofPage({ searchParams }: { searchParams: Search
 
   return (
     <main className={`${page} min-h-svh`}>
+      <JsonLd data={reportGraph()} />
       <TwoToneHeading as="h1" size="title" first="Your proof," second="sorted by who checked it." />
       <div className="mt-10">
         <HandleForm key={JSON.stringify(typed)} typed={typed} errors={errors} empty={empty} />

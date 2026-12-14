@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 import { page } from "@/components/ui/styles";
+import { pageSeo } from "@/lib/seo";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 
-export const metadata: Metadata = {
-  title: "Outbound voice calls for businesses · hireox",
+export const metadata: Metadata = pageSeo({
+  title: "Voice agent for outbound business calls",
+  path: "/outbound-calls",
   description: "hireox is building a voice agent that places outbound calls for businesses. It launches in February 2027.",
-};
+});
 
 export default function OutboundCallsPage() {
   return (

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { INTERVIEWS_OPEN, LEGACY_ROUTES, type NavLink } from "@/lib/site";
+import { INTERVIEWS_OPEN, LEGACY_ROUTES, SITE_NAME, type NavLink } from "@/lib/site";
 import { Coin } from "@/components/coin/Coin";
 import { primaryButton } from "@/components/ui/styles";
 
 const LINKS: NavLink[] = [
   { label: "Proof report", href: "/proof" },
-  { label: "Assignments", href: "/#assignments" },
+  { label: "Assignments", href: "/assignments" },
   { label: "Open work", href: "/open-work" },
   { label: "Practice", href: "/practice" },
 ];
@@ -35,7 +35,7 @@ export function Header() {
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-16">
         <Link href="/" className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
           <Coin className="-ml-0.5 size-10" />
-          hireox
+          {SITE_NAME}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {LINKS.map((link) => (

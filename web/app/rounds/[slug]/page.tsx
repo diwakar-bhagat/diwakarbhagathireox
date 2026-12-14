@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROUNDS, getRound, formatRoundFacts } from "@/lib/catalog";
 import { StartInterview } from "@/components/practice/StartInterview";
+import { pageSeo } from "@/lib/seo";
 import { page } from "@/components/ui/styles";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +16,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const round = getRound((await params).slug);
   if (!round) return {};
-  return { title: `${round.name} mock interview · hireox`, description: round.summary };
+  return pageSeo({
+    title: `${round.name} mock interview questions and practice`,
+    description: `${round.summary} See what TARS asks, what it scores and a sample question.`,
+    path: `/rounds/${round.slug}`,
+  });
 }
 
 export default async function RoundPage({ params }: Props) {

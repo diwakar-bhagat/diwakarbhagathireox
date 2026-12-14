@@ -2,12 +2,12 @@ import { describe, it, expect } from "vitest";
 import { INTERVIEWS_OPEN, footerColumns, footerLegalLine } from "./site";
 
 describe("footerColumns", () => {
-  it("has Proof, Practice and Company", () => {
-    expect(footerColumns({}).map((c) => c.title)).toEqual(["Proof", "Practice", "Company"]);
+  it("has Proof, Practice, Company and Diwakar's profiles", () => {
+    expect(footerColumns({}).map((c) => c.title)).toEqual(["Proof", "Practice", "Company", "Diwakar Bhagat"]);
   });
 
   it("links the proof pages", () => {
-    expect(footerColumns({})[0].links.map((l) => l.href)).toEqual(["/proof", "/#assignments", "/open-work"]);
+    expect(footerColumns({})[0].links.map((l) => l.href)).toEqual(["/proof", "/assignments", "/open-work"]);
   });
 
   it("links practice and every round page, and pricing only while interviews are open", () => {
@@ -34,12 +34,12 @@ describe("footerColumns", () => {
 
 describe("footerLegalLine", () => {
   it("is only the copyright by default", () => {
-    expect(footerLegalLine({ year: 2026 })).toEqual(["© 2026 hireox"]);
+    expect(footerLegalLine({ year: 2026 })).toEqual(["© 2026 hireox.ai"]);
   });
 
   it("adds the entity and email when set", () => {
     expect(footerLegalLine({ year: 2026, legalEntity: "Acme LLP", supportEmail: "help@x.in" })).toEqual([
-      "© 2026 hireox",
+      "© 2026 hireox.ai",
       "Acme LLP",
       "help@x.in",
     ]);

@@ -7,12 +7,14 @@ import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 import { page, textLink } from "@/components/ui/styles";
 import { findOpenWork } from "@/lib/proof/openwork";
 import { WORK_PLACES, YC_PROJECTS } from "@/lib/proof/projects";
+import { pageSeo } from "@/lib/seo";
 import { webEnv } from "@/lib/proof/web-env";
 
-export const metadata: Metadata = {
-  title: "Open work · hireox",
-  description: "Open issues in open-source Y Combinator projects that nobody has taken yet.",
-};
+export const metadata: Metadata = pageSeo({
+  title: "Open issues in YC open-source projects",
+  description: `Recent GitHub issues in ${YC_PROJECTS.length} open-source Y Combinator projects that nobody has taken yet. Pick one, get it merged and show it as proof.`,
+  path: "/open-work",
+});
 
 const rows = "divide-y divide-rule border-y border-rule";
 
@@ -77,7 +79,7 @@ export default function OpenWorkPage() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-sm text-ink-muted">These projects and sites don&apos;t work with hireox. The list is only a way in.</p>
+      <p className="mt-6 text-sm text-ink-muted">None of these projects and sites are partners of hireox. They are good places to start.</p>
     </main>
   );
 }
