@@ -55,9 +55,12 @@ Sizes are `text-hero`, `text-title`, `text-statement` and `text-lede`, plus Tail
 With reduced motion the orb is still, headings don't move and every step still works. Without JavaScript or WebGL all text and links are there.
 - The orb never stops on its own, so a pause button sits in the corner of the first screen (WCAG 2.2.2), where it never covers content, and again in the footer. It hides when the visitor prefers reduced motion, because the orb is already still.
 
-### Moving names
+### Moving logos
 
-Two rows of names on the homepage, one each way: places to find work, and open-source Y Combinator projects. They're there to be opened, so every name is a link to the place itself. They stop when pointed at, focused or paused, and stand still with reduced motion. They are not partners, and the line under them says so.
+Two rows of logos on the homepage, one each way: places to find work, and open-source Y Combinator projects. They replaced the written names at the owner's request. They're there to be opened, so every logo is a link: a place to its own page, a project to its open issues on GitHub. The name shows under a logo when it is pointed at or focused, and is always there for screen readers. The rows stop when pointed at, focused or paused, and stand still with reduced motion.
+
+- The marks belong to their owners and keep their own colours. They come from each project's GitHub picture or each place's site icon and sit in `web/public/logos` as 160px squares.
+- They are not partners, and the line under the rows says so. Never move them next to words like "trusted by".
 
 ### The same speed on every screen
 
@@ -67,7 +70,7 @@ Screens draw 30 to 120 times a second, and a phone saving battery drops to 30. S
 - Anything drawn by CSS moves only `transform` and `opacity` on phones. The heading blur is for wide screens.
 - The orb draws fewer points when frames come late, then checks that it helped. On a 30 Hz screen it doesn't, so all the points come back.
 - Nothing off screen is drawn, and nothing at all in a hidden tab.
-- One switch, "Pause motion", stops the coin, the orb and the moving names. It is in the first screen, under the moving names and in the footer.
+- One switch, "Pause motion", stops the coin, the orb and the moving logos. It is in the first screen, under the moving logos and in the footer.
 
 ## What we did not take
 

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// One switch for everything on the site that moves by itself: the orb, the coins and the moving names.
+// One switch for everything on the site that moves by itself: the orb, the coins and the moving logos.
 let paused = false;
 const listeners = new Set<() => void>();
 

@@ -124,12 +124,12 @@
   }
 
   .fx-drift {
-    animation: fx-drift 70s linear infinite;
+    animation: fx-drift 150s linear infinite;
   }
 
   .fx-drift-back {
     animation-direction: reverse;
-    animation-duration: 110s;
+    animation-duration: 130s;
   }
 
   .fx-ticker:hover .fx-drift,

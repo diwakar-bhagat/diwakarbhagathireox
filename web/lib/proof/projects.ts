@@ -31,3 +31,6 @@ export const WORK_PLACES = [
   { name: "Codeforces", does: "contests", url: "https://codeforces.com/contests" },
   { name: "LeetCode", does: "weekly contests", url: "https://leetcode.com/contest/" },
 ] as const;
+
+// Each one's own mark, in public/logos: the project's picture on GitHub, or the place's site icon. Fetched 2026-12-14.
+export const logoOf = (name: string): string => `/logos/${name.toLowerCase().replaceAll(" ", "-")}.webp`;

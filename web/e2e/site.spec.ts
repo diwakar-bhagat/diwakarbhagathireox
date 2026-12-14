@@ -67,7 +67,7 @@ test("a wrong username is explained and kept", async ({ page }) => {
   await expect(page.getByText("Enter your GitHub username")).toBeVisible();
 });
 
-test("the names move and can be stopped", async ({ page }) => {
+test("the logos move and can be stopped", async ({ page }) => {
   await page.goto("/");
   const row = page.locator(".fx-drift").first();
   const place = () => row.evaluate((el) => getComputedStyle(el).transform);

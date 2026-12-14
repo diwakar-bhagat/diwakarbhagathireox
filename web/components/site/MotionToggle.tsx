@@ -3,7 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { togglePaused, usePaused } from "@/lib/motion";
 
-// Stops the coin, the orb and the moving names at once. Hidden when the visitor's device already asks for no motion.
+// Stops the coin, the orb and the moving logos at once. Hidden when the visitor's device already asks for no motion.
 export function MotionToggle() {
   const paused = usePaused();
   const Icon = paused ? Play : Pause;
