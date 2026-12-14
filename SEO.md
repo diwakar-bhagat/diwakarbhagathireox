@@ -35,6 +35,12 @@ The phrase goes in the title, the `h1` or the first paragraph, and the link text
 
 After a release that adds or changes pages, run `node scripts/indexnow.mjs` in `web/`. It tells Bing, Yandex, Naver and Seznam. Google has no such button: use URL Inspection in Search Console.
 
+## What Google has saved
+
+Search Console, URL Inspection, View crawled page shows the copy Google holds. Look there before changing a page that "shows wrong": on 2026-12-15 Google had read the new title and description at 1:40 while the results page still showed the old "HireOX.AI" with no description. A right copy means wait, not edit.
+
+Text that repeats only for movement stays out of the HTML, as in `web/components/home/LogoRow.tsx`.
+
 ## The icon in search results
 
 Google keeps an icon by its address and can take weeks to look again. So `/favicon.ico`, `/icon.png` and `/apple-icon.png` stay in `web/public/` at those names, and `/image.png`, the old site's icon, answers with the new one. On 2026-12-15 Google still showed the old "H!" icon and the title "HireOX.AI", saved before the rebuild.
