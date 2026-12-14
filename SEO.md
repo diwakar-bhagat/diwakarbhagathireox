@@ -47,7 +47,7 @@ Google keeps an icon by its address and can take weeks to look again. So `/favic
 
 ## Next, in order
 
-1. Search Console: add hireox.in, verify, submit `https://hireox.in/sitemap.xml`, request indexing of `/` and `/proof`. Only Diwakar can do this. The code goes in `GOOGLE_SITE_VERIFICATION` on Vercel.
+1. Search Console: hireox.in was added on 2026-12-15 as the URL prefix `https://hireox.in/`. `web/public/google43233851276d3e2c.html` proves who owns it; never delete that file. After a change to a page, request indexing of its address there.
 2. Link to hireox.in from LinkedIn, X, GitHub and Reddit profiles.
 3. Write one post about something only hireox knows, such as what sorting evidence by who checked it showed on real profiles. Link to `/proof`.
 4. A month after indexing, read the searches in Search Console and improve the page that is closest to page one.
