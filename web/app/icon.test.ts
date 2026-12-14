@@ -7,13 +7,11 @@ const read = (path: string) => readFileSync(join(__dirname, path));
 const widthOf = (png: Buffer) => png.readUInt32BE(16);
 
 describe("site icon", () => {
-  it("does not ship the scaffold's Next.js favicon, or the old letter", () => {
-    for (const old of ["favicon.ico", "icon.svg"]) expect(existsSync(join(__dirname, old))).toBe(false);
-  });
-
-  it("is big enough for a sharp browser tab and a phone's home screen", () => {
-    expect(widthOf(read("icon.png"))).toBe(96);
-    expect(widthOf(read("apple-icon.png"))).toBe(180);
+  it("is at addresses that never change, in sizes Google accepts", () => {
+    expect(widthOf(read("../public/icon.png")) % 48).toBe(0);
+    expect(widthOf(read("../public/apple-icon.png"))).toBe(180);
+    expect(read("../public/favicon.ico").readUInt16LE(4)).toBe(3);
+    for (const hashed of ["favicon.ico", "icon.png", "apple-icon.png"]) expect(existsSync(join(__dirname, hashed))).toBe(false);
   });
 
   it("is the same image everywhere in the legacy client", () => {

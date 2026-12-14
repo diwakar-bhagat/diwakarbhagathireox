@@ -26,13 +26,17 @@ Where the report finds a gap, it points to real work: an assignment with checks,
 
 ## Try it in a minute
 
-You need Node 20 or newer. The tool is one file with nothing to install.
+One line, with nothing to install:
 
 ```bash
-git clone https://github.com/diwakar-bhagat/diwakarbhagathireox.git
-cd diwakarbhagathireox/web
-npm install && npm run build:cli
-node public/hireox.mjs report --github octocat
+curl "https://hireox.in/proof.md?github=octocat"
+```
+
+For assignments, download the tool. It is one file and needs Node 22.13 or newer:
+
+```bash
+curl -O https://hireox.in/hireox.mjs
+node hireox.mjs report octocat
 ```
 
 | Command | What it does |
@@ -55,13 +59,21 @@ Broken code, eight checks each, and three questions to answer in your own words.
 
 You run the checks on your own computer, so `proof.json` alone proves little. Push the folder to a public repository, where anyone can run the same checks.
 
-## Use it from Claude Code
+## Use it from Claude
+
+In the Claude app, add `https://hireox.in/mcp` as a custom connector. In Claude Code:
 
 ```bash
-claude mcp add hireox -- node "$PWD/public/hireox.mjs" mcp
+claude mcp add --transport http hireox https://hireox.in/mcp
 ```
 
-Your agent gets `proof_report`, `open_work`, `list_assignments`, `start_assignment` and `check_assignment`.
+Then ask for a proof report. It has `proof_report`, `open_work` and `list_assignments`. To start and check assignments from Claude Code too, give it the downloaded tool:
+
+```bash
+claude mcp add hireox-local -- node "$PWD/hireox.mjs" mcp
+```
+
+Every way to connect: [hireox.in/connect](https://hireox.in/connect)
 
 ## How it fits together
 

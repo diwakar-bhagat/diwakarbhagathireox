@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { HandleForm } from "@/components/proof/HandleForm";
 import { LiveReport } from "@/components/proof/LiveReport";
 import { ReportSkeleton } from "@/components/proof/ReportSkeleton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
-import { page } from "@/components/ui/styles";
+import { page, textLink } from "@/components/ui/styles";
 import { readHandles } from "@/lib/proof/handles";
 import { buildReport } from "@/lib/proof/report";
 import { SOURCES, type Handles, type Source } from "@/lib/proof/types";
@@ -54,6 +55,15 @@ export default async function ProofPage({ searchParams }: { searchParams: Search
       <div className="mt-10 print:hidden">
         <HandleForm key={JSON.stringify(typed)} typed={typed} errors={errors} empty={empty} />
       </div>
+      {!found && (
+        <p className="mt-10 border-t border-rule pt-6 text-ink-muted">
+          You can also{" "}
+          <Link href="/connect" className={textLink}>
+            build it from Claude or a terminal
+          </Link>
+          .
+        </p>
+      )}
       {found && (
         <div className="mt-14 print:mt-8">
           <Suspense key={JSON.stringify(handles)} fallback={<ReportSkeleton label="Reading your public profiles. This can take 10 seconds." />}>

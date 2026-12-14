@@ -7,7 +7,7 @@ describe("footerColumns", () => {
   });
 
   it("links the proof pages", () => {
-    expect(footerColumns({})[0].links.map((l) => l.href)).toEqual(["/proof", "/assignments", "/open-work"]);
+    expect(footerColumns({})[0].links.map((l) => l.href)).toEqual(["/proof", "/assignments", "/open-work", "/connect"]);
   });
 
   it("links practice and every round page, and pricing only while interviews are open", () => {

@@ -10,7 +10,7 @@ export type RewriteGroups = {
 
 // What the legacy Vite client still serves: its screens, saved reports, and the files they load. Nothing else goes
 // there, because it answers 200 for any address and search engines would list pages that don't exist.
-const LEGACY_PATHS = [...Object.values(LEGACY_ROUTES), "/report/:path*", "/assets/:path*", "/image.png"];
+const LEGACY_PATHS = [...Object.values(LEGACY_ROUTES), "/report/:path*", "/assets/:path*"];
 
 export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   const origin = (legacyOrigin ?? "").trim().replace(/\/+$/, "");
@@ -22,7 +22,8 @@ export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   }
   return {
     beforeFiles: [],
-    afterFiles: [],
+    // The old site's icon lived here. Google still asks for it.
+    afterFiles: [{ source: "/image.png", destination: "/icon.png" }],
     fallback: LEGACY_PATHS.map((path) => ({ source: path, destination: `${origin}${path}` })),
   };
 }

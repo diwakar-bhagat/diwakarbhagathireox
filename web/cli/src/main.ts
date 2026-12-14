@@ -3,10 +3,11 @@ import { readHandles } from "../../lib/proof/handles";
 import { toMarkdown } from "../../lib/proof/markdown";
 import { findOpenWork } from "../../lib/proof/openwork";
 import { buildReport } from "../../lib/proof/report";
+import { assignmentList, workText } from "../../lib/proof/text";
 import { UserError, checkAssignment, startAssignment } from "./assignments";
 import { env } from "./env";
 import { runInChild } from "./run-checks";
-import { HELP, assignmentList, proofText, workText } from "./text";
+import { HELP, proofText } from "./text";
 
 const print = (text: string) => process.stdout.write(`${text.trimEnd()}\n`);
 const json = (value: unknown) => JSON.stringify(value, null, 2);
@@ -34,10 +35,10 @@ async function main() {
   const [command = "help", ...rest] = values.help ? ["help"] : positionals;
   switch (command) {
     case "report": {
-      const { handles, errors } = readHandles(values);
+      const { handles, errors } = readHandles({ ...values, github: values.github ?? rest[0] });
       const problems = Object.values(errors);
       if (problems.length > 0) throw new UserError(problems.join("\n"));
-      if (Object.keys(handles).length === 0) throw new UserError("Name at least one profile, for example: report --github octocat");
+      if (Object.keys(handles).length === 0) throw new UserError("Name at least one profile, for example: report octocat");
       const report = await buildReport(handles, env);
       return print(values.json ? json(report) : toMarkdown(report));
     }

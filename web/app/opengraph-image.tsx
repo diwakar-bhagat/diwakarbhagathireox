@@ -10,7 +10,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   const c = readColorTokens(readFileSync(join(process.cwd(), "app/tokens.css"), "utf8"));
-  const coin = `data:image/png;base64,${readFileSync(join(process.cwd(), "app/apple-icon.png"), "base64")}`;
+  const coin = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/apple-icon.png"), "base64")}`;
   return new ImageResponse(
     (
       <div

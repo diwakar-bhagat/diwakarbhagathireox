@@ -10,7 +10,7 @@ describe("buildRewrites", () => {
     expect(r.fallback).toContainEqual({ source: "/report/:path*", destination: "https://legacy.example.com/report/:path*" });
     expect(r.fallback).toContainEqual({ source: "/assets/:path*", destination: "https://legacy.example.com/assets/:path*" });
     expect(r.beforeFiles).toEqual([]);
-    expect(r.afterFiles).toEqual([]);
+    expect(r.afterFiles).toEqual([{ source: "/image.png", destination: "/icon.png" }]);
   });
 
   it("has no rule that matches everything, so an unknown address is a 404", () => {

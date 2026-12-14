@@ -22,7 +22,8 @@ The phrase goes in the title, the `h1` or the first paragraph, and the link text
 | `/assignments/webhook-delivery` | backend take-home assignment, webhooks exactly once |
 | `/assignments/ledger-import` | data engineering take-home assignment |
 | `/rounds/hr`, `/rounds/technical` | mock interview questions for that round |
-| `/about` | who builds hireox |
+| `/about` | what hireox is and who builds it |
+| `/connect` | proof report in Claude, over MCP, or with curl |
 
 ## Every page
 
@@ -33,6 +34,10 @@ The phrase goes in the title, the `h1` or the first paragraph, and the link text
 - [ ] An address that doesn't exist answers 404 (`web/lib/rewrites.ts`)
 
 After a release that adds or changes pages, run `node scripts/indexnow.mjs` in `web/`. It tells Bing, Yandex, Naver and Seznam. Google has no such button: use URL Inspection in Search Console.
+
+## The icon in search results
+
+Google keeps an icon by its address and can take weeks to look again. So `/favicon.ico`, `/icon.png` and `/apple-icon.png` stay in `web/public/` at those names, and `/image.png`, the old site's icon, answers with the new one. On 2026-12-15 Google still showed the old "H!" icon and the title "HireOX.AI", saved before the rebuild.
 
 ## Never
 

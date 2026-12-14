@@ -16,6 +16,7 @@
     "check:slop": "node scripts/check-slop.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "firebase": "^13.4.0",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
@@ -24,7 +25,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",

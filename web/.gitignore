@@ -49,3 +49,6 @@ next-env.d.ts
 
 # built by scripts/build-cli.mjs
 /public/hireox.mjs
+
+# built by npm pack in cli/
+/cli/dist/

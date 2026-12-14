@@ -14,6 +14,7 @@ describe("sitemap", () => {
       "https://hireox.in/assignments/webhook-delivery",
       "https://hireox.in/assignments/agent-loop",
       "https://hireox.in/assignments/ledger-import",
+      "https://hireox.in/connect",
       "https://hireox.in/practice",
       "https://hireox.in/about",
       "https://hireox.in/outbound-calls",

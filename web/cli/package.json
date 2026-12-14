@@ -1,1 +1,12 @@
-{ "type": "module", "private": true }
+{
+  "name": "hireox",
+  "version": "0.2.0",
+  "description": "Show your work before the interview: a proof report from public GitHub, Codeforces, LeetCode and Stack Overflow profiles. Also an MCP server.",
+  "type": "module",
+  "bin": { "hireox": "dist/hireox.mjs" },
+  "files": ["dist"],
+  "engines": { "node": ">=22.13" },
+  "homepage": "https://hireox.in/connect",
+  "repository": { "type": "git", "url": "git+https://github.com/diwakar-bhagat/diwakarbhagathireox.git", "directory": "web/cli" },
+  "scripts": { "prepack": "node ../scripts/build-cli.mjs dist/hireox.mjs" }
+}

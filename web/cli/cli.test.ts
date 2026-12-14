@@ -62,6 +62,7 @@ describe("assignments", () => {
     expect(run("start", "nope").stderr).toContain("Choose one of: webhook-delivery");
     expect(run("report").stderr).toContain("Name at least one profile");
     expect(run("report", "--github", "a b").stderr).toContain("Enter your GitHub username");
+    expect(run("report", "a b").stderr).toContain("Enter your GitHub username");
     expect(run("report", "--gitlab", "x").stderr).toContain("--gitlab");
   }, 30_000);
 });

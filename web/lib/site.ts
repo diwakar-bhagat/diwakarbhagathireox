@@ -53,6 +53,7 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
         { label: "Proof report", href: "/proof" },
         { label: "Assignments", href: "/assignments" },
         { label: "Open work", href: "/open-work" },
+        { label: "Claude and terminal", href: "/connect" },
       ],
     },
     {

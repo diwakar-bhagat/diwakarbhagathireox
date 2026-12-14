@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CommandBlock } from "@/components/ui/CommandBlock";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
-import { section } from "@/components/ui/styles";
+import { section, textLink } from "@/components/ui/styles";
 import { ASSIGNMENTS } from "@/lib/proof/assignments";
 import { siteUrl } from "@/lib/site";
 
@@ -44,8 +44,11 @@ export function AssignmentCommands({ slug = "agent-loop", stacked = false }: { s
         />
       </div>
       <p className="mt-4 text-sm text-ink-muted">
-        Needs Node 22.13 or newer. The same file reads your profiles and lists open work, and any agent that speaks MCP
-        can use it.
+        Needs Node 22.13 or newer. To build a report from Claude or a terminal with nothing to download,{" "}
+        <Link href="/connect" className={textLink}>
+          connect hireox
+        </Link>
+        .
       </p>
     </>
   );

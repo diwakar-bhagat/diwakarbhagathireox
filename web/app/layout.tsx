@@ -15,6 +15,15 @@ export const metadata: Metadata = {
     path: "/",
   }),
   applicationName: SITE_NAME,
+  // Files in public/, not app/: Next.js adds a code to those that changes with the picture, and Google keeps an icon
+  // by its address.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
+  },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   // The codes Google Search Console and Bing Webmaster Tools give to prove who owns the site.
   verification: {
