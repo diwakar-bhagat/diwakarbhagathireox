@@ -1,3 +1,5 @@
+import { LEGACY_ROUTES } from "./site";
+
 export type Rewrite = { source: string; destination: string };
 
 export type RewriteGroups = {
@@ -6,9 +8,10 @@ export type RewriteGroups = {
   fallback: Rewrite[];
 };
 
-// Routes the new site doesn't own fall through to the legacy Vite client,
-// so the app keeps working while screens move over one at a time.
-// /rounds/* is excluded: an unknown round must get this site's 404, not the legacy app.
+// What the legacy Vite client still serves: its screens, saved reports, and the files they load. Nothing else goes
+// there, because it answers 200 for any address and search engines would list pages that don't exist.
+const LEGACY_PATHS = [...Object.values(LEGACY_ROUTES), "/report/:path*", "/assets/:path*", "/image.png"];
+
 export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   const origin = (legacyOrigin ?? "").trim().replace(/\/+$/, "");
   if (!origin) {
@@ -20,6 +23,6 @@ export function buildRewrites(legacyOrigin: string | undefined): RewriteGroups {
   return {
     beforeFiles: [],
     afterFiles: [],
-    fallback: [{ source: "/:path((?!rounds(?:/|$)).*)", destination: `${origin}/:path` }],
+    fallback: LEGACY_PATHS.map((path) => ({ source: path, destination: `${origin}${path}` })),
   };
 }

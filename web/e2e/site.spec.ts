@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/proof", "/proof?github=a%20b", "/open-work", "/practice", "/rounds/hr", "/rounds/technical", "/about", "/outbound-calls"];
+const PAGES = ["/", "/proof", "/proof?github=a%20b", "/open-work", "/assignments", "/assignments/agent-loop", "/practice", "/rounds/hr", "/rounds/technical", "/about", "/outbound-calls"];
 
 test("no horizontal scroll at 360px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -31,6 +31,10 @@ test("server HTML has the story without JavaScript", async ({ browser }) => {
   expect(html).toContain("Someone else approved it");
   expect(html).toContain("Fix an agent that won't stop");
   await context.close();
+});
+
+test("an address that doesn't exist is a 404", async ({ request }) => {
+  for (const path of ["/no-such-page", "/assignments/no-such-assignment"]) expect((await request.get(path)).status()).toBe(404);
 });
 
 test("unknown round is a 404", async ({ page }) => {
