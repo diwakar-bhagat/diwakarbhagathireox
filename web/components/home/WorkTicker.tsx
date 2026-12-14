@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { usePaused } from "@/lib/motion";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 import { secondaryButton, wrap } from "@/components/ui/styles";
 import { logoOf, WORK_PLACES, YC_PROJECTS } from "@/lib/proof/projects";
@@ -42,13 +39,12 @@ function Row({ label, items, back }: { label: string; items: Item[]; back?: bool
 }
 
 export function WorkTicker() {
-  const paused = usePaused();
   return (
     <section data-orb="off" aria-labelledby="work-heading" className="py-24 md:py-32">
       <div className={wrap}>
         <TwoToneHeading id="work-heading" size="statement" first="Real work is out in the open." second="Get one change merged." className="fx-arrive" />
       </div>
-      <div data-paused={paused || undefined} className="group/ticker mt-10 border-y border-rule py-3">
+      <div className="mt-10 border-y border-rule py-3">
         <Row label="Places to find work" items={PLACES} />
         <Row label="Open-source Y Combinator projects" items={PROJECTS} back />
       </div>

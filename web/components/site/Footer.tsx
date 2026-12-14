@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { footerColumns, footerLegalLine, SITE_NAME } from "@/lib/site";
+import { FORMS_OPEN, footerColumns, footerLegalLine, SITE_NAME } from "@/lib/site";
 import { wrap } from "@/components/ui/styles";
 import { Coin } from "@/components/coin/Coin";
 import { BackedBy } from "./BackedBy";
-import { MotionToggle } from "./MotionToggle";
 import { NewsletterForm } from "./NewsletterForm";
 import { Wordmark } from "./Wordmark";
 
@@ -14,7 +13,7 @@ export function Footer({ year, supportEmail, legalEntity }: FooterProps) {
   const legal = footerLegalLine({ year, legalEntity, supportEmail });
 
   return (
-    <footer className="relative overflow-hidden border-t border-rule bg-paper">
+    <footer className="print:hidden relative overflow-hidden border-t border-rule bg-paper">
       <div className={`${wrap} grid gap-x-8 gap-y-12 pb-14 pt-16 grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]`}>
         <div className="flex flex-col gap-8 col-span-full lg:col-span-1">
           <div>
@@ -27,7 +26,7 @@ export function Footer({ year, supportEmail, legalEntity }: FooterProps) {
             </p>
             <BackedBy className="mt-5" />
           </div>
-          <NewsletterForm />
+          {FORMS_OPEN && <NewsletterForm />}
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
@@ -49,7 +48,6 @@ export function Footer({ year, supportEmail, legalEntity }: FooterProps) {
           <p data-testid="legal-line" className="py-2">
             {legal.join(" · ")}
           </p>
-          <MotionToggle />
         </div>
       </div>
       <Wordmark />

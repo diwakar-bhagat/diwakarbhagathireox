@@ -41,6 +41,18 @@
   --ease-card: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* A saved or printed report is black on white paper. */
+@media print {
+  :root {
+    --color-ink: #17161a;
+    --color-ink-muted: #57534c;
+    --color-paper: #ffffff;
+    --color-paper-raised: #ffffff;
+    --color-rule: #d9d7d2;
+    --color-danger: #a3271b;
+  }
+}
+
 /* Apple's own faces, read from the visitor's device: the licence doesn't allow serving
    them from a website. Other devices show their system font. */
 @theme {

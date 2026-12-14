@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { HandleForm } from "@/components/proof/HandleForm";
-import { ProofReport } from "@/components/proof/ProofReport";
+import { LiveReport } from "@/components/proof/LiveReport";
 import { ReportSkeleton } from "@/components/proof/ReportSkeleton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 async function Report({ handles }: { handles: Handles }) {
-  return <ProofReport report={await buildReport(handles, webEnv())} />;
+  return <LiveReport report={await buildReport(handles, webEnv())} />;
 }
 
 export default async function ProofPage({ searchParams }: { searchParams: Search }) {
@@ -48,14 +48,14 @@ export default async function ProofPage({ searchParams }: { searchParams: Search
   const empty = Object.keys(typed).length > 0 && !found && Object.keys(errors).length === 0;
 
   return (
-    <main className={`${page} min-h-svh`}>
+    <main className={`${page} min-h-svh print:min-h-0 print:py-0`}>
       <JsonLd data={reportGraph()} />
       <TwoToneHeading as="h1" size="title" first="Your proof," second="sorted by who checked it." />
-      <div className="mt-10">
+      <div className="mt-10 print:hidden">
         <HandleForm key={JSON.stringify(typed)} typed={typed} errors={errors} empty={empty} />
       </div>
       {found && (
-        <div className="mt-14">
+        <div className="mt-14 print:mt-8">
           <Suspense key={JSON.stringify(handles)} fallback={<ReportSkeleton label="Reading your public profiles. This can take 10 seconds." />}>
             <Report handles={handles} />
           </Suspense>

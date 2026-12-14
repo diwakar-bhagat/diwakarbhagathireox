@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <JsonLd data={siteGraph()} />
         <a
           href="#content"
-          className="fixed left-4 top-4 z-30 -translate-y-24 rounded-full bg-ink px-5 py-3 font-medium text-on-ink focus:translate-y-0"
+          className="fixed left-4 top-4 z-30 -translate-y-24 rounded-full bg-ink px-5 py-3 font-medium text-on-ink focus:translate-y-0 print:hidden"
         >
           Skip to content
         </a>

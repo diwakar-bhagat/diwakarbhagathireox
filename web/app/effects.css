@@ -112,7 +112,7 @@
   mask-image: linear-gradient(to bottom, transparent, black 3%, black 94%, transparent);
 }
 
-/* Names of places to find work pass by, one row each way. They stop when pointed at, focused or paused. */
+/* Names of places to find work pass by, one row each way. They stop when pointed at or focused. */
 .fx-ticker {
   scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, black 4rem, black calc(100% - 4rem), transparent);
@@ -133,8 +133,7 @@
   }
 
   .fx-ticker:hover .fx-drift,
-  .fx-ticker:focus-within .fx-drift,
-  [data-paused] .fx-drift {
+  .fx-ticker:focus-within .fx-drift {
     animation-play-state: paused;
   }
 }
@@ -169,18 +168,34 @@
   }
 }
 
-/* Headings come into focus as they arrive, and the hero leaves as the orb gathers.
-   Scroll drives both, so nothing plays on its own. Without support, text is simply there.
-   Phones skip the blur: redrawing a blurred headline on every frame of a scroll is what makes it stutter. */
-.fx-arrive {
-  --arrive-blur: 0px;
+/* The first screen comes in once, top to bottom, so the eye lands on the coin, then the sentence, then the field. */
+.fx-enter {
+  --order: 0;
+  animation: fx-enter 700ms var(--ease-ink) calc(var(--order) * 70ms) backwards;
 }
 
-@media (min-width: 64rem) {
-  .fx-arrive {
-    --arrive-blur: 10px;
+@keyframes fx-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
+
+/* A new page fades in over the old one's black instead of cutting. Opacity only: a transform here would unpin the
+   particles behind the homepage. */
+.fx-page {
+  animation: fx-page 260ms ease-out backwards;
+}
+
+@keyframes fx-page {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Headings rise as they arrive, and the hero leaves as the orb gathers.
+   Scroll drives both, so nothing plays on its own. Without support, text is simply there.
+   Only opacity and transform: a blur here froze the first scroll for half a second. */
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -201,7 +216,6 @@
 @keyframes fx-arrive {
   from {
     opacity: 0;
-    filter: blur(var(--arrive-blur));
     transform: translateY(1.5rem);
   }
 }

@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { approach, createDrawingShare } from "@/lib/frames";
-import { isPaused, onPausedChange, togglePaused, usePaused } from "@/lib/motion";
 import { orbAt, type OrbStop, type Pose, type PoseName } from "@/lib/orb";
 import { createOrbRenderer } from "./renderer";
 
@@ -27,8 +25,6 @@ function readStops(): OrbStop[] {
 
 export function Orb() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const paused = usePaused();
-  const [drawn, setDrawn] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -65,15 +61,14 @@ export function Orb() {
       frame = requestAnimationFrame(loop);
     };
 
-    const isStill = () => still.matches || isPaused();
     const drawStill = () => {
-      if (isStill()) renderer.draw(target(), time || 4);
+      if (still.matches) renderer.draw(target(), time || 4);
     };
 
     const start = () => {
       cancelAnimationFrame(frame);
       if (document.hidden) return;
-      if (isStill()) return drawStill();
+      if (still.matches) return drawStill();
       pose = null;
       last = performance.now();
       frame = requestAnimationFrame(loop);
@@ -98,8 +93,6 @@ export function Orb() {
     sizes.observe(canvas);
     measure();
     start();
-    setDrawn(true);
-    const stopListening = onPausedChange(start);
     window.addEventListener("scroll", drawStill, { passive: true });
     document.addEventListener("visibilitychange", start);
     still.addEventListener("change", start);
@@ -108,7 +101,6 @@ export function Orb() {
     return () => {
       cancelAnimationFrame(frame);
       sizes.disconnect();
-      stopListening();
       window.removeEventListener("scroll", drawStill);
       document.removeEventListener("visibilitychange", start);
       still.removeEventListener("change", start);
@@ -117,22 +109,5 @@ export function Orb() {
     };
   }, []);
 
-  return (
-    <>
-      <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 h-lvh w-full" />
-      {drawn && (
-        // It stays in the first screen, so it never covers the report's numbers. The same switch is in the footer.
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-svh motion-reduce:hidden">
-          <button
-            type="button"
-            onClick={togglePaused}
-            aria-label={paused ? "Play background motion" : "Pause background motion"}
-            className="fx-press pointer-events-auto absolute bottom-4 right-4 grid size-11 place-items-center rounded-full border border-rule bg-panel text-ink-muted hover:text-ink"
-          >
-            {paused ? <Play aria-hidden size={16} /> : <Pause aria-hidden size={16} />}
-          </button>
-        </div>
-      )}
-    </>
-  );
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 h-lvh w-full" />;
 }

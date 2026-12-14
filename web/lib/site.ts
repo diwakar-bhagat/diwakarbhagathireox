@@ -18,6 +18,9 @@ export const LEGACY_ROUTES = {
 // gone and their addresses lead to /practice, which says so. Set it to true once /health on the API returns 200.
 export const INTERVIEWS_OPEN: boolean = false;
 
+// The email forms save to Firebase. Without its key a save never finishes, so the forms stay off the page until it is set.
+export const FORMS_OPEN = Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY);
+
 const LEGACY_PATHS = Object.values(LEGACY_ROUTES);
 
 export const closedRedirects = () =>

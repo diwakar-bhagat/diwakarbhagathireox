@@ -50,10 +50,10 @@ describe("dragging", () => {
 });
 
 describe("lingering", () => {
-  // A coin within 60 degrees of half a turn is seen nearly edge-on (components/coin/orbit.ts).
+  // Within 30 degrees of a quarter turn the coin is seen nearly edge-on (components/coin/orbit.ts).
   const thin = (shown: (angle: number) => number) => {
     let count = 0;
-    for (let i = 0; i < 1000; i++) if (Math.cos(shown((2 * Math.PI * i) / 1000)) < -0.5) count++;
+    for (let i = 0; i < 1000; i++) if (Math.abs(Math.cos(shown((2 * Math.PI * i) / 1000))) < 0.5) count++;
     return count / 1000;
   };
 

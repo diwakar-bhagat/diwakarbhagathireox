@@ -31,7 +31,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-20 ${open ? "bg-paper" : "fx-header"}`}>
+    <header className={`fixed inset-x-0 top-0 z-20 print:hidden ${open ? "bg-paper" : "fx-header"}`}>
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-16">
         <Link href="/" className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
           <Coin className="-ml-0.5 size-10" />

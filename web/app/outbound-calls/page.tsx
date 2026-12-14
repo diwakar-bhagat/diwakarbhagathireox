@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
-import { page } from "@/components/ui/styles";
+import { page, primaryButton } from "@/components/ui/styles";
+import { COMPANY_LINKEDIN, FORMS_OPEN } from "@/lib/site";
 import { pageSeo } from "@/lib/seo";
 import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 
@@ -37,7 +38,16 @@ export default function OutboundCallsPage() {
           Join early access
         </h2>
         <div className="mt-8">
-          <WaitlistForm />
+          {FORMS_OPEN ? (
+            <WaitlistForm />
+          ) : (
+            <>
+              <p className="text-lg text-ink-muted">Send us a message on LinkedIn with who you call, where, and when you need it.</p>
+              <a href={COMPANY_LINKEDIN} className={`${primaryButton} mt-6`}>
+                Message hireox on LinkedIn
+              </a>
+            </>
+          )}
         </div>
       </section>
     </main>

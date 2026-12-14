@@ -7,6 +7,7 @@ import {
   STRENGTH_COPY,
   type Evidence,
   type Gap,
+  type Source,
   type ProofReport as Report,
   type SourceResult,
   type Strength,
@@ -20,8 +21,8 @@ const NEXT: Record<Gap["next"], { label: string; href: string }> = {
   "open-work": { label: "Find an open issue", href: "/open-work" },
 };
 
-function SourceRow({ result }: { result: SourceResult }) {
-  const problem = problemWith(result);
+function SourceRow({ result, rereading }: { result: SourceResult; rereading: boolean }) {
+  const problem = rereading ? null : problemWith(result);
   return (
     <li className="py-4 first:pt-0 last:pb-0">
       <p className="font-medium">
@@ -51,7 +52,7 @@ function SourceRow({ result }: { result: SourceResult }) {
 function EvidenceRow({ item }: { item: Evidence }) {
   const title = <bdi className="wrap-anywhere">{item.title}</bdi>;
   return (
-    <li className="py-3.5 first:pt-0 last:pb-0">
+    <li className="break-inside-avoid py-3.5 first:pt-0 last:pb-0">
       {item.url ? (
         <a href={item.url} className="group inline-flex items-start gap-1.5 font-medium hover:underline hover:underline-offset-4">
           {title}
@@ -68,9 +69,9 @@ function EvidenceRow({ item }: { item: Evidence }) {
   );
 }
 
-type Props = { report: Report; sample?: boolean; lit?: Strength };
+type Props = { report: Report; sample?: boolean; lit?: Strength; rereading?: Source[] };
 
-export function ProofReport({ report, sample, lit }: Props) {
+export function ProofReport({ report, sample, lit, rereading }: Props) {
   const evidence = report.sources.flatMap((source) => source.evidence);
   // "Nothing found" is only true of profiles that could be read.
   const anyRead = report.sources.some((source) => source.status === "ok");
@@ -81,7 +82,7 @@ export function ProofReport({ report, sample, lit }: Props) {
       </p>
       <ul className={`${card} divide-y divide-rule`}>
         {report.sources.map((source) => (
-          <SourceRow key={source.source} result={source} />
+          <SourceRow key={source.source} result={source} rereading={rereading?.includes(source.source) ?? false} />
         ))}
       </ul>
       {anyRead && STRENGTHS.map((strength) => {
@@ -110,7 +111,7 @@ export function ProofReport({ report, sample, lit }: Props) {
         );
       })}
       {report.gaps.length > 0 && (
-        <section aria-labelledby="next-heading" className="pt-10">
+        <section aria-labelledby="next-heading" className="pt-10 print:hidden">
           <h2 id="next-heading" className="text-3xl">
             What to do next
           </h2>

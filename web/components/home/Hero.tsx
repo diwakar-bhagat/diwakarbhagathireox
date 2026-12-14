@@ -9,12 +9,12 @@ export function Hero() {
     <section data-orb="field" className="relative flex min-h-svh flex-col items-center justify-center px-5 py-28 text-center">
       <div aria-hidden className="fx-veil absolute inset-0" />
       <div className="fx-leave relative flex flex-col items-center">
-        <Coin loose className="mb-7 size-hero-coin" />
-        <h1 className="max-w-5xl text-hero">Show your work before the interview.</h1>
-        <p className="mt-6 max-w-2xl text-balance text-lede text-ink-muted">
+        <Coin loose className="fx-enter mb-7 size-hero-coin" />
+        <h1 className="fx-enter max-w-5xl text-hero [--order:1]">Show your work before the interview.</h1>
+        <p className="fx-enter mt-6 max-w-2xl [--order:2] text-balance text-lede text-ink-muted">
           hireox reads your public code, links every claim to its source, and tells you what to build next.
         </p>
-        <Form action="/proof" className="mt-9 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
+        <Form action="/proof" className="fx-enter mt-9 flex w-full max-w-lg [--order:3] flex-col gap-3 sm:flex-row">
           <label htmlFor="hero-github" className="sr-only">
             GitHub username
           </label>

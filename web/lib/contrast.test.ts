@@ -18,7 +18,8 @@ describe("contrastRatio", () => {
 });
 
 describe("design tokens", () => {
-  const tokens = readColorTokens(readFileSync(join(__dirname, "../app/tokens.css"), "utf8"));
+  const [screen, print] = readFileSync(join(__dirname, "../app/tokens.css"), "utf8").split("@media print");
+  const tokens = readColorTokens(screen);
   const pairs: [string, string][] = [
     ["ink", "paper"],
     ["ink", "paper-raised"],
@@ -46,5 +47,10 @@ describe("design tokens", () => {
     for (const bg of ["paper", "panel", "paper-raised"]) {
       expect(contrastRatio(tokens["field"], tokens[bg]), bg).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it.each(["ink", "ink-muted", "danger"])("%s on a printed report is at least 4.5:1", (fg) => {
+    const onPaper = readColorTokens(print);
+    expect(contrastRatio(onPaper[fg], onPaper["paper"])).toBeGreaterThanOrEqual(4.5);
   });
 });

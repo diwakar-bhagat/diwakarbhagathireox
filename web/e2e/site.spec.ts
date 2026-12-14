@@ -71,14 +71,14 @@ test("a wrong username is explained and kept", async ({ page }) => {
   await expect(page.getByText("Enter your GitHub username")).toBeVisible();
 });
 
-test("the logos move and can be stopped", async ({ page }) => {
+test("the logos move and stop when pointed at", async ({ page }) => {
   await page.goto("/");
   const row = page.locator(".fx-drift").first();
   const place = () => row.evaluate((el) => getComputedStyle(el).transform);
   const start = await place();
   await page.waitForTimeout(300);
   expect(await place()).not.toBe(start);
-  await page.getByRole("button", { name: "Pause motion" }).first().click();
+  await row.hover({ force: true });
   const stopped = await place();
   await page.waitForTimeout(300);
   expect(await place()).toBe(stopped);
@@ -102,14 +102,9 @@ test("the command-line tool is served", async ({ request }) => {
   expect(await response.text()).toContain("#!/usr/bin/env node");
 });
 
-test("background motion can be paused", async ({ page }) => {
+test("nothing on screen offers to pause or play", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause background motion" }).click();
-  await expect(page.getByRole("button", { name: "Play background motion" })).toBeVisible();
-  await page.waitForTimeout(300);
-  const first = await page.screenshot();
-  await page.waitForTimeout(500);
-  expect(first.equals(await page.screenshot())).toBe(true);
+  await expect(page.getByRole("button", { name: /pause|play/i })).toHaveCount(0);
 });
 
 const coin = (page: Page) => page.getByRole("main").locator("canvas").first();
@@ -122,8 +117,8 @@ test("the coin turns by itself and can be thrown", async ({ page }) => {
   await page.waitForTimeout(400);
   expect(await picture(page)).not.toBe(before);
 
-  // Paused, so only the hand moves it.
-  await page.getByRole("button", { name: "Pause background motion" }).click();
+  // Reduced motion, so only the hand moves it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const still = await picture(page);
   const box = (await coin(page).boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
