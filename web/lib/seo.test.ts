@@ -15,6 +15,7 @@ describe("search data", () => {
   it("names the site and connects it to every one of Diwakar's profiles", () => {
     const [organization, website] = siteGraph()["@graph"];
     expect(website).toMatchObject({ name: "hireox" });
+    expect(organization.sameAs).toContain("https://www.linkedin.com/company/hireox/");
     expect(organization.member?.sameAs).toEqual(DIWAKAR_PROFILES.map((p) => p.href));
   });
 

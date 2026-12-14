@@ -4,6 +4,7 @@ import { ROUNDS } from "./catalog";
 export const SITE_NAME = "hireox";
 
 export const REPOSITORY = "https://github.com/diwakar-bhagat/diwakarbhagathireox";
+export const COMPANY_LINKEDIN = "https://www.linkedin.com/company/hireox/";
 
 // Routes still served by the legacy Vite client through the fallback rewrite.
 export const LEGACY_ROUTES = {
@@ -38,6 +39,7 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
   const company: NavLink[] = [
     { label: "About", href: "/about" },
     { label: "Outbound calls", href: "/outbound-calls" },
+    { label: "hireox on LinkedIn", href: COMPANY_LINKEDIN },
   ];
   if (opts.supportEmail) company.push({ label: "Contact", href: `mailto:${opts.supportEmail}` });
 

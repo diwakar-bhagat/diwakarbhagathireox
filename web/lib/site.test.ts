@@ -20,6 +20,7 @@ describe("footerColumns", () => {
     expect(footerColumns({})[2].links).toEqual([
       { label: "About", href: "/about" },
       { label: "Outbound calls", href: "/outbound-calls" },
+      { label: "hireox on LinkedIn", href: "https://www.linkedin.com/company/hireox/" },
     ]);
   });
 
@@ -27,6 +28,7 @@ describe("footerColumns", () => {
     expect(footerColumns({ supportEmail: "help@x.in" })[2].links).toEqual([
       { label: "About", href: "/about" },
       { label: "Outbound calls", href: "/outbound-calls" },
+      { label: "hireox on LinkedIn", href: "https://www.linkedin.com/company/hireox/" },
       { label: "Contact", href: "mailto:help@x.in" },
     ]);
   });

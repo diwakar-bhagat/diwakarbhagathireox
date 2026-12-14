@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DIWAKAR_PROFILES, REPOSITORY, SITE_NAME, siteUrl } from "./site";
+import { COMPANY_LINKEDIN, DIWAKAR_PROFILES, REPOSITORY, SITE_NAME, siteUrl } from "./site";
 
 type PageSeo = { title: string; description: string; path: string };
 
@@ -33,7 +33,7 @@ export function siteGraph() {
         alternateName: "hireox.in",
         url: `${base}/`,
         logo: `${base}/apple-icon.png`,
-        sameAs: [REPOSITORY],
+        sameAs: [COMPANY_LINKEDIN, REPOSITORY],
         member: DIWAKAR,
       },
       {
