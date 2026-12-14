@@ -38,8 +38,7 @@ export function release(spin: Spin, touches: Touch[], at: number, radius: number
   return { ...spin, speed, direction: speed < 0 ? -1 : speed > 0 ? 1 : spin.direction };
 }
 
-const LINGER = 0.35;
+const LINGER = 0.7;
 
-// For coins a few millimetres wide: slower while a face is turned to you, quicker while the coin is a thin line. There
-// are two faces, so it happens twice a turn.
-export const lingering = (angle: number): number => angle - LINGER * Math.sin(2 * angle);
+// For coins a few millimetres wide: slower while the face is turned to you, quicker while the coin is a thin line.
+export const lingering = (angle: number): number => angle - LINGER * Math.sin(angle);
