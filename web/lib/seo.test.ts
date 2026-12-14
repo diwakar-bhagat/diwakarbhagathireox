@@ -12,6 +12,10 @@ describe("search data", () => {
     expect(seo.openGraph).toMatchObject({ url: "/open-work", siteName: "hireox", images: ["/opengraph-image"] });
   });
 
+  it("puts the name first on the homepage, where people search for it", () => {
+    expect(pageSeo({ title: "turn code into proof", description: "D.", path: "/" }).title).toBe("hireox: turn code into proof");
+  });
+
   it("names the site and connects it to every one of Diwakar's profiles", () => {
     const [organization, website] = siteGraph()["@graph"];
     expect(website).toMatchObject({ name: "hireox" });

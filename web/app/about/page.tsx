@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { page, textLink } from "@/components/ui/styles";
 import { pageSeo, teamGraph } from "@/lib/seo";
-import { DIWAKAR_PROFILES, REPOSITORY } from "@/lib/site";
+import { COMPANY_LINKEDIN, DIWAKAR_PROFILES, REPOSITORY } from "@/lib/site";
 
 export const metadata: Metadata = pageSeo({
-  title: "Who builds hireox",
+  title: "What hireox is and who builds it",
   path: "/about",
-  description: "hireox is built by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.",
+  description: "hireox builds proof reports from public code. It is made by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.",
 });
 
 const TEAM = [
@@ -39,6 +39,12 @@ export default function AboutPage() {
         links to its source and says who checked it. When something is missing, it offers real work: assignments with
         checks, and open issues in other people&apos;s projects. The code is{" "}
         <a href={REPOSITORY} className={textLink}>public on GitHub</a>.
+      </p>
+      <h2 className="mt-16 text-2xl">Which hireox this is</h2>
+      <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+        This is hireox.in, made in New Delhi, India. It is also on{" "}
+        <a href={COMPANY_LINKEDIN} className={textLink}>LinkedIn</a>. A WordPress theme for recruitment agencies has the same
+        name; it is a separate product made by someone else. hireox began as AI mock interviews and now builds proof reports.
       </p>
       <h2 className="mt-16 text-2xl">Find Diwakar</h2>
       <ul className="mt-4 divide-y divide-rule border-y border-rule">

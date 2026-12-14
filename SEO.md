@@ -6,7 +6,7 @@ Read this before changing a page, title, link or anything a search engine reads.
 
 ## The name
 
-Write `hireox`, one word, lowercase, everywhere: the site, GitHub, LinkedIn, the portfolio and posts. One spelling and one address (https://hireox.in) put every mention behind the same result. Similar names exist (HireVox, Hirex), so a second spelling costs more than it looks.
+Write `hireox`, one word, lowercase, everywhere: the site, GitHub, LinkedIn, the portfolio and posts. One spelling and one address (https://hireox.in) put every mention behind the same result. The name is not ours alone: a WordPress theme on ThemeForest is also called Hireox, and Google showed it first on 2026-12-15. HireVox and Hirex are close too. So the homepage title starts with the name, and `/about` says which hireox this is.
 
 ## One phrase per page
 

@@ -6,7 +6,8 @@ type PageSeo = { title: string; description: string; path: string };
 // Each page gets its own address in search results and in shared links. The picture is named here because a page's own
 // openGraph replaces the one Next.js fills in from app/opengraph-image.tsx.
 export function pageSeo({ title, description, path }: PageSeo): Metadata {
-  const full = `${title} · ${SITE_NAME}`;
+  // The homepage answers a search for the name itself, so the name leads there.
+  const full = path === "/" ? `${SITE_NAME}: ${title}` : `${title} · ${SITE_NAME}`;
   return {
     title: full,
     description,
@@ -31,6 +32,7 @@ export function siteGraph() {
         "@id": `${base}/#organization`,
         name: SITE_NAME,
         alternateName: "hireox.in",
+        description: "Builds a proof report from public GitHub, Codeforces, LeetCode and Stack Overflow work, with a link for every line. Made in New Delhi, India.",
         url: `${base}/`,
         logo: `${base}/apple-icon.png`,
         sameAs: [COMPANY_LINKEDIN, REPOSITORY],

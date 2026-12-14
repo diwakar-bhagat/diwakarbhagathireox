@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   ...pageSeo({
-    title: "Turn your GitHub into proof of work",
+    title: "turn your GitHub into proof of work",
     description:
       "hireox turns your public GitHub, Codeforces and LeetCode into a free report where every line has a link, then gives you real work to add to it.",
     path: "/",
