@@ -12,15 +12,26 @@ export type NavLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: NavLink[] };
 
 export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
-  const company: NavLink[] = [{ label: "About", href: "/about" }];
+  const company: NavLink[] = [
+    { label: "About", href: "/about" },
+    { label: "Outbound calls", href: "/outbound-calls" },
+  ];
   if (opts.supportEmail) company.push({ label: "Contact", href: `mailto:${opts.supportEmail}` });
 
   return [
-    { title: "Rounds", links: ROUNDS.map((r) => ({ label: r.name, href: `/rounds/${r.slug}` })) },
     {
-      title: "Product",
+      title: "Proof",
       links: [
-        { label: "Mock interviews", href: LEGACY_ROUTES.startInterview },
+        { label: "Proof report", href: "/proof" },
+        { label: "Assignments", href: "/#assignments" },
+        { label: "Open work", href: "/open-work" },
+      ],
+    },
+    {
+      title: "Practice",
+      links: [
+        { label: "How it works", href: "/practice" },
+        ...ROUNDS.map((r) => ({ label: r.name, href: `/rounds/${r.slug}` })),
         { label: "Pricing", href: LEGACY_ROUTES.pricing },
       ],
     },
@@ -29,7 +40,7 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
 }
 
 export function footerLegalLine(opts: { year: number; legalEntity?: string; supportEmail?: string }): string[] {
-  const parts = [`© ${opts.year} HireOX`];
+  const parts = [`© ${opts.year} hireox`];
   if (opts.legalEntity) parts.push(opts.legalEntity);
   if (opts.supportEmail) parts.push(opts.supportEmail);
   return parts;

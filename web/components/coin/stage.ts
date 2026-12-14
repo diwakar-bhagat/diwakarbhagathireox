@@ -1,0 +1,119 @@
+import type { PointerEvent } from "react";
+import { COIN_FILL } from "@/components/site/Logo";
+import { isPaused, onPausedChange } from "@/lib/motion";
+import { dragBy, facing, lingering, release, restingSpin, turn, type Spin, type Touch } from "@/lib/spin";
+import { readCoin } from "./mesh";
+import { createCoinRenderer, type CoinRenderer } from "./renderer";
+
+// Brighter than --color-steel because the shader darkens it; straight on, the two match.
+const STEEL: [number, number, number] = [1, 0.985, 0.955];
+// With motion off the coin holds this angle, where its thickness and the cut both show.
+const STILL_ANGLE = -0.42;
+const LONGEST_STEP_S = 0.1;
+
+// A loose coin is big enough to read at any angle, and has to follow the finger exactly.
+type Seat = { loose: boolean; canvas: HTMLCanvasElement; pen: CanvasRenderingContext2D; visible: boolean };
+
+// Every coin on the page is the same coin: one angle, one WebGL context, one loop.
+const seats = new Map<Element, Seat>();
+let coin: CoinRenderer | null = null;
+let loading: Promise<void> | null = null;
+let spin: Spin = restingSpin();
+let held: Touch[] | null = null;
+let frame = 0;
+let last = 0;
+
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+const isStill = () => isPaused() || reduced().matches;
+
+function paint(): void {
+  for (const seat of seats.values()) {
+    if (!seat.visible || !coin) continue;
+    coin.drawInto(seat.pen, seat.loose ? facing(spin.angle) : lingering(spin.angle));
+    seat.canvas.dataset.ready = "";
+  }
+}
+
+function loop(now: number): void {
+  const seconds = Math.max(0, Math.min((now - last) / 1000, LONGEST_STEP_S));
+  last = now;
+  if (!held) spin = turn(spin, seconds);
+  paint();
+  frame = requestAnimationFrame(loop);
+}
+
+function update(): void {
+  cancelAnimationFrame(frame);
+  if (!coin || document.hidden || ![...seats.values()].some((seat) => seat.visible)) return;
+  if (isStill()) {
+    if (reduced().matches && spin.angle === 0) spin = { ...spin, angle: STILL_ANGLE };
+    return paint();
+  }
+  last = performance.now();
+  frame = requestAnimationFrame(loop);
+}
+
+async function load(): Promise<void> {
+  const response = await fetch(new URL("./coin.bin", import.meta.url));
+  if (!response.ok) throw new Error(`coin.bin: HTTP ${response.status}`);
+  coin = createCoinRenderer(readCoin(await response.arrayBuffer()), COIN_FILL, STEEL);
+  update();
+}
+
+// Takes a canvas, keeps the coin turning in it while it is on screen, and returns how to let it go.
+export function seatCoin(canvas: HTMLCanvasElement, loose: boolean): () => void {
+  const pen = canvas.getContext("2d");
+  if (!pen) return () => {}; // The flat logo underneath stays.
+  const seat: Seat = { loose, canvas, pen, visible: false };
+  seats.set(canvas, seat);
+
+  const resize = new ResizeObserver(() => {
+    const pixels = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio, 3));
+    if (!pixels || canvas.width === pixels) return;
+    canvas.width = canvas.height = pixels;
+    paint();
+  });
+  const watch = new IntersectionObserver(([entry]) => {
+    seat.visible = entry.isIntersecting;
+    update();
+  });
+  const motion = reduced();
+  resize.observe(canvas);
+  watch.observe(canvas);
+  const stopListening = onPausedChange(update);
+  document.addEventListener("visibilitychange", update);
+  motion.addEventListener("change", update);
+  // The flat logo is already on screen, so a failed download only means it doesn't turn.
+  loading ??= load().catch((error: unknown) => console.error("The coin stays flat:", error));
+
+  return () => {
+    seats.delete(canvas);
+    resize.disconnect();
+    watch.disconnect();
+    stopListening();
+    document.removeEventListener("visibilitychange", update);
+    motion.removeEventListener("change", update);
+    update();
+  };
+}
+
+const radiusOf = (canvas: HTMLElement) => (canvas.clientWidth / 2) * COIN_FILL;
+
+export function hold(event: PointerEvent<HTMLCanvasElement>): void {
+  if (held || !event.isPrimary || event.button !== 0) return;
+  event.currentTarget.setPointerCapture(event.pointerId);
+  held = [{ x: event.clientX, at: event.timeStamp }];
+}
+
+export function drag(event: PointerEvent<HTMLCanvasElement>): void {
+  if (!held || !event.isPrimary) return;
+  spin = dragBy(spin, event.clientX - held.at(-1)!.x, radiusOf(event.currentTarget));
+  held = [...held.slice(-8), { x: event.clientX, at: event.timeStamp }];
+  if (isStill()) paint();
+}
+
+export function letGo(event: PointerEvent<HTMLCanvasElement>): void {
+  if (!held || !event.isPrimary) return;
+  spin = release(spin, held, event.timeStamp, radiusOf(event.currentTarget));
+  held = null;
+}

@@ -7,6 +7,10 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Built by scripts/build-cli.mjs.
+    "public/hireox.mjs",
+    // Faults are the point of these files.
+    "cli/assignments/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

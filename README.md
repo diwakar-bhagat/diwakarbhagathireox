@@ -1,192 +1,104 @@
-
-
-# HireOX.AI BY Excommunicado
+<p align="center">
+  <a href="https://hireox.in"><img src=".github/readme/hero.svg" width="100%" alt="hireox. Show your work before the interview. A steel coin with the Hindi letter ha cut through it turns above the names of open-source projects to contribute to."></a>
+</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Domain-hireox.ai-black?style=for-the-badge" />
+  <a href="https://hireox.in"><b>hireox.in</b></a> ·
+  <a href="#try-it-in-a-minute">Try it</a> ·
+  <a href="#assignments">Assignments</a> ·
+  <a href="#use-it-from-claude-code">MCP</a> ·
+  <a href="#run-the-site">Run the site</a>
 </p>
 
-Hireox.AI is an AI-powered agentic mock interview platform designed to help candidates build confidence through adaptive, real-time interview simulations.
+**hireox** reads your public GitHub, Codeforces, LeetCode and Stack Overflow and builds a report where every line links to its source. Evidence is sorted by who checked it, and there is never one overall score.
 
-Upload your resume, select a target role, and experience an AI interviewer that thinks, adapts, probes deeper, and delivers structured performance feedback.
+| Who checked it | What counts |
+| --- | --- |
+| **Someone else approved it** | A maintainer merged your change, or the person who asked accepted your answer |
+| **A judge ran it** | Your code passed tests you didn't write |
+| **You published it** | The code is public, and nobody has checked it yet |
 
----
+Where the report finds a gap, it points to real work: an assignment with checks, or an open issue in someone else's project.
 
-## Tech Stack
-
-<p align="left">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/TailwindCSS-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38BDF8" />
-  <img src="https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white" />
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
-  <img src="https://img.shields.io/badge/Razorpay-02042B?style=for-the-badge&logo=razorpay&logoColor=3395FF" />
-  <img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white" />
+<p align="center">
+  <img src=".github/readme/terminal.svg" width="820" alt="The agent-loop assignment in a terminal, going from 1 of 8 checks passed to 8 of 8.">
 </p>
 
----
+## Try it in a minute
 
-## Features
-
-* Agentic AI mock interviewer
-* Resume and job description parsing
-* Adaptive follow-up questioning
-* Behavioral and technical rounds
-* Structured post-interview report
-* Confidence and communication scoring
-* Payment integration
-* Authentication and session tracking
-
----
-
-## Installation
-
-Clone the repository and install dependencies.
+You need Node 20 or newer. The tool is one file with nothing to install.
 
 ```bash
-git clone https://github.com/yourusername/diwakarbhagathireox.git
-cd diwakarbhagathireox
+git clone https://github.com/diwakar-bhagat/diwakarbhagathireox.git
+cd diwakarbhagathireox/web
+npm install && npm run build:cli
+node public/hireox.mjs report --github octocat
+```
+
+| Command | What it does |
+| --- | --- |
+| `report` | Builds the proof report from your public names |
+| `work` | Lists open issues nobody has taken in open-source YC projects |
+| `list` | Lists the assignments |
+| `start agent-loop` | Puts an assignment in a new folder |
+| `check agent-loop` | Runs its checks and writes `proof.json` |
+
+## Assignments
+
+Broken code, eight checks each, and three questions to answer in your own words. Any AI tool is allowed.
+
+| Assignment | Role | Time |
+| --- | --- | --- |
+| **Deliver every webhook exactly once** (`webhook-delivery`) | Backend | 90 min |
+| **Fix an agent that won't stop** (`agent-loop`) | AI engineering | 90 min |
+| **Import a ledger without losing a paisa** (`ledger-import`) | Data | 60 min |
+
+You run the checks on your own computer, so `proof.json` alone proves little. Push the folder to a public repository, where anyone can run the same checks.
+
+## Use it from Claude Code
+
+```bash
+claude mcp add hireox -- node "$PWD/public/hireox.mjs" mcp
+```
+
+Your agent gets `proof_report`, `open_work`, `list_assignments`, `start_assignment` and `check_assignment`.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  G[GitHub] --> P
+  C[Codeforces] --> P
+  L[LeetCode] --> P
+  S[Stack Overflow] --> P
+  P["web/lib/proof<br/>one set of rules"] --> W[hireox.in]
+  P --> T[Command line]
+  P --> M[MCP server]
+```
+
+| Folder | What's in it |
+| --- | --- |
+| [`web/`](web) | The site, the command-line tool and the MCP server. Next.js and TypeScript |
+| [`server/`](server) | API for practice interviews. Express and MongoDB |
+| [`client/`](client) | The earlier site, being retired. It still serves sign-in, interviews and pricing |
+
+## Run the site
+
+```bash
+cd web
 npm install
-```
-
----
-
-## Environment Setup
-
-Create a `.env` file in the root directory:
-
-```env
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-VITE_FIREBASE_APP_ID=your_app_id
-
-VITE_RAZORPAY_KEY=your_razorpay_key
-VITE_API_BASE_URL=http://localhost:5000
-```
-
-Ensure `.env` is added to `.gitignore`.
-
----
-
-## Start Development Server
-
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-Application runs at:
+Then open http://localhost:3000. Set `GITHUB_TOKEN` to a token with no scopes: without one, GitHub allows 60 requests an hour.
 
-```
-http://localhost:5173
-```
+## Contribute
 
----
-
-## Production Build
+Read [`CLAUDE.md`](CLAUDE.md) for the rules and [`DESIGN.md`](DESIGN.md) for how things look, then run these in `web/` before opening a pull request:
 
 ```bash
-npm run build
+npm run check:slop && npm run lint && npm test && npm run build
 ```
 
-Preview production build:
-
-```bash
-npm run preview
-```
-
----
-
-## Usage Example
-
-```javascript
-const response = await fetch("/api/interview/start", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({
-    role: "Frontend Developer",
-    experience: "2 years",
-    resume_url: "https://example.com/resume.pdf"
-  })
-});
-
-const data = await response.json();
-
-console.log(data);
-```
-
-Example structured feedback response:
-
-```json
-{
-  "communication_score": 8.2,
-  "technical_depth_score": 7.5,
-  "confidence_score": 8.8,
-  "strengths": ["Clear explanation of state management", "Structured answers"],
-  "improvements": ["Optimize time management", "Add real-world metrics to examples"]
-}
-```
-
----
-
-## Workflow
-
-1. User selects target role and uploads resume
-2. AI parses resume and job context
-3. Adaptive interview session begins
-4. Follow-up questions generated dynamically
-5. Structured performance report generated
-6. User reviews feedback and improvement areas
-
----
-
-## Deployment
-
-Build command:
-
-```bash
-npm run build
-```
-
-Output directory:
-
-```
-dist
-```
-
-Recommended platforms:
-
-* Render
-* AWS + Kubernetes
-
-Custom domain:
-
-```
-hireox.ai
-```
-
----
-
-## Contributing
-
-Pull requests are welcome.
-For major changes, open an issue first to discuss proposed updates.
-
-Ensure tests and documentation are updated where applicable.
-
----
-# AIML ON TOP
-
----
-
-
-## License
-
-MIT License
-
----
-
+None of the projects named above work with hireox. They are open source, and their issues are open to anyone.

@@ -1,8 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Footer } from "./Footer";
 
 describe("Footer", () => {
+  it("moves the light in the wordmark to where the pointer is", () => {
+    const { container } = render(<Footer year={2026} />);
+    const word = container.querySelector<HTMLElement>(".fx-wordmark")!;
+    word.getBoundingClientRect = () => ({ left: 10, top: 300 }) as DOMRect;
+    fireEvent(screen.getByRole("contentinfo"), new MouseEvent("pointermove", { bubbles: true, clientX: 250, clientY: 340 }));
+    expect(word.style.getPropertyValue("--light-x")).toBe("240px");
+    expect(word.style.getPropertyValue("--light-y")).toBe("40px");
+  });
+
   it("has no Contact link or email without a support email", () => {
     const { container } = render(<Footer year={2026} />);
     expect(screen.queryByRole("link", { name: "Contact" })).toBeNull();
@@ -11,7 +20,7 @@ describe("Footer", () => {
 
   it("shows only the copyright in the legal line by default", () => {
     render(<Footer year={2026} />);
-    expect(screen.getByTestId("legal-line")).toHaveTextContent(/^© 2026 HireOX$/);
+    expect(screen.getByTestId("legal-line")).toHaveTextContent(/^© 2026 hireox$/);
   });
 
   it("links Contact when a support email is set", () => {

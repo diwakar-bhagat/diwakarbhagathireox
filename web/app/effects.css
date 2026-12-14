@@ -1,0 +1,214 @@
+/* The only file where gradients are allowed (scripts/check-slop.mjs). Each block
+   says what it is for. Colours still come from tokens.css. */
+
+/* Secondary button: a dark glass pill, lit from above, so it reads as pressable on black. */
+.fx-glass {
+  border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  border-top-color: color-mix(in srgb, var(--color-ink) 26%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-ink) 16%, var(--color-paper)),
+    color-mix(in srgb, var(--color-ink) 7%, var(--color-paper))
+  );
+}
+
+/* "Backed by" badge: a frosted chip, so the orb's particles soften as they pass behind it. Phones get a denser fill
+   and no blur, because the orb moves and the blur would be worked out again for every frame. */
+.fx-frost {
+  background: color-mix(in srgb, var(--color-ink) 19%, var(--color-paper));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 24%, transparent);
+}
+
+@media (hover: hover) and (min-width: 48rem) and (prefers-reduced-transparency: no-preference) {
+  .fx-frost {
+    background: color-mix(in srgb, var(--color-ink) 19%, transparent);
+    backdrop-filter: blur(14px) saturate(1.5);
+  }
+}
+
+/* Cards: warm light falls from the top edge, so a stack of them has depth. --along moves the light. */
+.fx-card {
+  background:
+    radial-gradient(
+      130% 70% at calc(8% + var(--along, 0.3) * 84%) -12%,
+      color-mix(in oklab, var(--color-accent) 22%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(160deg, var(--color-card-lit) 0%, var(--color-panel) 55%, var(--color-card-deep) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-ink) 22%, transparent),
+    0 1rem 1.5rem color-mix(in srgb, var(--color-paper) 55%, transparent);
+}
+
+/* Keeps the header readable when content scrolls under it. */
+.fx-header {
+  background: linear-gradient(
+    to bottom,
+    var(--color-paper) 72%,
+    transparent
+  );
+}
+
+/* Darkens the particles behind centred text, so the text keeps its contrast. */
+.fx-veil {
+  background: radial-gradient(
+    60% 42% at 50% 50%,
+    color-mix(in srgb, var(--color-paper) 78%, transparent),
+    transparent 78%
+  );
+}
+
+/* Footer wordmark. It fades out at the top so it reads as the page's floor, not a heading.
+   With a mouse, a soft light inside the letters follows the pointer across the footer (Wordmark.tsx). */
+@property --light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.fx-wordmark {
+  --shade: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ink) 6%, transparent) 10%,
+    color-mix(in srgb, var(--color-ink) 36%, transparent) 92%
+  );
+  display: block;
+  padding-bottom: 0.06em;
+  font-size: clamp(4rem, 23vw, 20rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: transparent;
+  background: var(--shade);
+  background-clip: text;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .fx-wordmark {
+    background:
+      radial-gradient(
+        min(30vw, 24rem) circle at var(--light-x, 50%) var(--light-y, 50%),
+        color-mix(in srgb, var(--color-ink) calc(95% * var(--light)), transparent),
+        transparent 72%
+      ),
+      var(--shade);
+    background-clip: text;
+    transition: --light 250ms var(--ease-ink);
+  }
+
+  footer:hover .fx-wordmark {
+    --light: 1;
+    transition-duration: 500ms;
+  }
+}
+
+/* The report moves inside a window; its edges fade so cut-off rows look intentional. */
+@utility fx-window {
+  mask-image: linear-gradient(to bottom, transparent, black 3%, black 94%, transparent);
+}
+
+/* Names of places to find work pass by, one row each way. They stop when pointed at, focused or paused. */
+.fx-ticker {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black 4rem, black calc(100% - 4rem), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-ticker {
+    overflow-x: hidden;
+  }
+
+  .fx-drift {
+    animation: fx-drift 70s linear infinite;
+  }
+
+  .fx-drift-back {
+    animation-direction: reverse;
+    animation-duration: 110s;
+  }
+
+  .fx-ticker:hover .fx-drift,
+  .fx-ticker:focus-within .fx-drift,
+  [data-paused] .fx-drift {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fx-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pressing a control moves it slightly, so the press is felt before the page changes. */
+.fx-press {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--ease-ink),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.fx-press:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.fx-press .fx-arrow {
+  transition: transform 240ms var(--ease-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-press:hover .fx-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Headings come into focus as they arrive, and the hero leaves as the orb gathers.
+   Scroll drives both, so nothing plays on its own. Without support, text is simply there.
+   Phones skip the blur: redrawing a blurred headline on every frame of a scroll is what makes it stutter. */
+.fx-arrive {
+  --arrive-blur: 0px;
+}
+
+@media (min-width: 64rem) {
+  .fx-arrive {
+    --arrive-blur: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fx-arrive {
+      animation: fx-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+
+    .fx-leave {
+      animation: fx-leave linear both;
+      animation-timeline: scroll();
+      animation-range: 0 62svh;
+    }
+  }
+}
+
+@keyframes fx-arrive {
+  from {
+    opacity: 0;
+    filter: blur(var(--arrive-blur));
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes fx-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-3.5rem);
+  }
+}

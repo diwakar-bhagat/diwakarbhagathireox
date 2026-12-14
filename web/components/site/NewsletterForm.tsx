@@ -50,12 +50,12 @@ export function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={isError || undefined}
           aria-describedby="newsletter-status"
-          className="min-w-0 flex-1 rounded-card border border-rule bg-paper-raised px-3 py-2 text-ink"
+          className="min-h-11 min-w-0 flex-1 rounded-field border border-field bg-paper-raised px-3 text-base text-ink"
         />
         <button
           type="submit"
           disabled={state === "sending"}
-          className="rounded-card border border-ink px-4 py-2 text-sm font-medium hover:bg-ink hover:text-paper disabled:opacity-60"
+          className="fx-press fx-glass min-h-11 rounded-field px-4 text-sm font-medium disabled:opacity-60"
         >
           Subscribe
         </button>

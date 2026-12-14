@@ -6,6 +6,7 @@ export type Round = {
   mode: InterviewMode;
   name: string;
   summary: string;
+  covers: string;
   tarsDoes: readonly [string, string, string];
   sampleQuestion: string;
 };
@@ -16,6 +17,7 @@ export const ROUNDS: readonly Round[] = [
     mode: "HR",
     name: "HR round",
     summary: "Behavioural questions about how you work with people, handle pressure and make decisions.",
+    covers: "How you work with people and make decisions.",
     tarsDoes: [
       "Asks about situations from your resume and past roles.",
       "Asks for a specific example when an answer stays general.",
@@ -29,6 +31,7 @@ export const ROUNDS: readonly Round[] = [
     mode: "Technical",
     name: "Technical round",
     summary: "Technical questions for the role you pick, starting from the projects on your resume.",
+    covers: "The stack and projects on your resume.",
     tarsDoes: [
       "Starts from the stack and projects on your resume.",
       "Raises the difficulty when you answer well, and asks about trade-offs when you skip them.",
@@ -44,7 +47,17 @@ export const INTERVIEW_FACTS = {
   answerSecondsMin: 60,
   answerSecondsMax: 120,
   freeInterviews: 2,
+  passInterviewsPerDay: 10,
 } as const;
+
+export const PASSES = [
+  { id: "day", name: "Day pass", amount: 99, days: 1, for: "For an interview tomorrow." },
+  { id: "week", name: "Week pass", amount: 499, days: 7, for: "For a full interview loop." },
+  { id: "month", name: "Month pass", amount: 999, days: 30, for: "For a whole job search." },
+] as const;
+
+export const formatRupees = (amount: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
 
 export function getRound(slug: string): Round | undefined {
   return ROUNDS.find((r) => r.slug === slug);

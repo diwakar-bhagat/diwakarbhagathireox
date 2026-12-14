@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { page, textLink } from "@/components/ui/styles";
 
 export const metadata: Metadata = {
-  title: "About · HireOX",
-  description: "HireOX is built by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.",
+  title: "About · hireox",
+  description: "hireox is built by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.",
 };
 
 const TEAM = [
@@ -15,13 +16,13 @@ const TEAM = [
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-20">
-      <h1 className="text-5xl leading-tight">About HireOX</h1>
-      <p className="mt-6 text-lg">
-        HireOX is built by{" "}
+    <main className={`${page} min-h-svh`}>
+      <h1 className="text-title">About hireox</h1>
+      <p className="mt-8 text-xl leading-relaxed">
+        hireox is built by{" "}
         {TEAM.map((person, i) => (
           <span key={person.name}>
-            <a href={person.href} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+            <a href={person.href} className={textLink} rel="noopener noreferrer" target="_blank">
               {person.name}
             </a>
             {i < TEAM.length - 2 ? ", " : i === TEAM.length - 2 ? " and " : "."}

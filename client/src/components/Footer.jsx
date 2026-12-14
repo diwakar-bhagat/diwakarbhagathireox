@@ -49,9 +49,9 @@ function Footer() {
       <div className='w-full max-w-6xl glass-card p-4 sm:p-6 md:p-8'>
         <div className='flex justify-center items-center gap-3 mb-4'>
           <div className='h-8 w-8 overflow-hidden rounded-lg bg-black text-white shadow-md shadow-black/20'>
-            <img src={logo} alt="HireOX Logo" className="h-full w-full object-cover" />
+            <img src={logo} alt="hireox Logo" className="h-full w-full object-cover" />
           </div>
-          <h2 className='font-semibold text-lg text-slate-100'>HireOX.AI</h2>
+          <h2 className='font-semibold text-lg text-slate-100'>hireox</h2>
         </div>
 
         <p className='text-slate-400 text-sm leading-relaxed max-w-2xl mx-auto text-center px-1'>
@@ -92,7 +92,7 @@ function Footer() {
         )}
 
         <div className='mt-8 pt-5 border-t border-white/10 text-center text-slate-500 space-y-3'>
-          <p className='text-xs sm:text-sm'>All rights reserved © 2026 to HireOX.AI.</p>
+          <p className='text-xs sm:text-sm'>All rights reserved © 2026 to hireox.</p>
 
           <p className='text-xs sm:text-sm'>Cooked By Excommunicado.</p>
 

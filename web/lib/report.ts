@@ -1,5 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { z } from "zod";
 
 // The part of the server's report payload (buildReportPayload in
@@ -34,12 +32,6 @@ export type ReportQuestion = ReportSummaryData["questions"][number];
 
 export function parseReport(json: unknown): ReportSummaryData {
   return ReportSummarySchema.parse(json);
-}
-
-export function loadSampleReport(dir: string = process.cwd()): ReportSummaryData | null {
-  const file = join(dir, "content", "sample-report.json");
-  if (!existsSync(file)) return null;
-  return parseReport(JSON.parse(readFileSync(file, "utf8")));
 }
 
 export function pickAnswerToRework(questions: ReportQuestion[]): ReportQuestion | null {

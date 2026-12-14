@@ -1,20 +1,35 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./effects.css";
+
+/* Screens with room for an act to pin. Must match usePinnedSteps.ts. */
+@custom-variant pinned (@media (min-width: 1024px) and (min-height: 640px));
+@custom-variant not-pinned (@media not all and (min-width: 1024px) and (min-height: 640px));
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keyboard focus never lands under the fixed header. */
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+    background: var(--color-paper);
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
+  /* Sections carry their own top space, so links to them ignore that padding. */
+  section[id] {
+    scroll-margin-top: -5.5rem;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 }

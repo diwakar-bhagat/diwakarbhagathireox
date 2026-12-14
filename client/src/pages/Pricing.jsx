@@ -78,7 +78,7 @@ function Pricing() {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: result.data.amount,
         currency: "INR",
-        name: "HireOX",
+        name: "hireox",
         description: plan.label,
         order_id: result.data.id,
         handler: async function (response) {

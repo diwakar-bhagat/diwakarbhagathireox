@@ -150,10 +150,10 @@ function Navbar() {
               className="flex items-center gap-2.5 sm:gap-3 rounded-xl px-2 py-1.5 hover:bg-white/60 dark:hover:bg-slate-800/60 transition"
             >
               <div className="grid h-9 w-9 overflow-hidden place-items-center rounded-xl bg-black text-white shadow-md shadow-black/20">
-                <img src={logo} alt="HireOX Logo" className="h-full w-full object-cover" />
+                <img src={logo} alt="hireox Logo" className="h-full w-full object-cover" />
               </div>
               <h1 className="font-semibold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-100">
-                HireOX.AI
+                hireox
               </h1>
             </button>
 

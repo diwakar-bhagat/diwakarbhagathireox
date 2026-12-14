@@ -4,11 +4,25 @@ import userEvent from "@testing-library/user-event";
 import { Header } from "./Header";
 
 describe("Header", () => {
-  it("links the primary action to the interview setup", () => {
+  it("links Sign in and the proof report", () => {
     render(<Header />);
-    const starts = screen.getAllByRole("link", { name: "Start a free interview" });
-    expect(starts.length).toBeGreaterThan(0);
-    for (const a of starts) expect(a).toHaveAttribute("href", "/interview");
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/auth");
+    expect(screen.getByRole("link", { name: "Proof report" })).toHaveAttribute("href", "/proof");
+  });
+
+  it("offers the report in the small-screen menu", async () => {
+    render(<Header />);
+    await userEvent.click(screen.getByRole("button", { name: "Menu" }));
+    expect(screen.getByRole("link", { name: "Build my report" })).toHaveAttribute("href", "/proof");
+  });
+
+  it("closes the menu with Escape and returns focus to its button", async () => {
+    render(<Header />);
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    await userEvent.click(toggle);
+    await userEvent.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
   });
 
   it("opens and closes the small-screen menu", async () => {

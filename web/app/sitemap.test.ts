@@ -4,11 +4,15 @@ import sitemap from "./sitemap";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("sitemap", () => {
-  it("lists the homepage, about and every round page on the site URL", () => {
+  it("lists every public page on the site URL", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://hireox.in/");
     expect(sitemap().map((e) => e.url)).toEqual([
       "https://hireox.in/",
+      "https://hireox.in/proof",
+      "https://hireox.in/open-work",
+      "https://hireox.in/practice",
       "https://hireox.in/about",
+      "https://hireox.in/outbound-calls",
       "https://hireox.in/rounds/hr",
       "https://hireox.in/rounds/technical",
     ]);

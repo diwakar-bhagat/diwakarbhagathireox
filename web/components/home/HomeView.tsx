@@ -1,20 +1,27 @@
-import type { ReportSummaryData } from "@/lib/report";
+import { Orb } from "@/components/orb/Orb";
 import { Hero } from "./Hero";
-import { MeetTars } from "./MeetTars";
-import { Rounds } from "./Rounds";
-import { ReportWalk } from "./ReportWalk";
-import { Faq } from "./Faq";
+import { ProofWalk } from "./ProofWalk";
+import { WorkTicker } from "./WorkTicker";
+import { Assignments } from "./Assignments";
+import { PracticeLink } from "./PracticeLink";
+import { ProofFaq } from "./ProofFaq";
+import { ForBusinesses } from "./ForBusinesses";
 import { StartCta } from "./StartCta";
 
-export function HomeView({ report }: { report: ReportSummaryData | null }) {
+export function HomeView() {
   return (
-    <main>
-      <Hero hasReport={report !== null} />
-      <MeetTars />
-      <Rounds />
-      {report && <ReportWalk report={report} />}
-      <Faq />
-      <StartCta />
-    </main>
+    <>
+      <Orb />
+      <main className="relative">
+        <Hero />
+        <ProofWalk />
+        <WorkTicker />
+        <Assignments />
+        <PracticeLink />
+        <ProofFaq />
+        <ForBusinesses />
+        <StartCta />
+      </main>
+    </>
   );
 }

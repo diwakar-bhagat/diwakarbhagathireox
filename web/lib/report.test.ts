@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadSampleReport, parseReport, pickAnswerToRework } from "./report";
+import { parseReport, pickAnswerToRework } from "./report";
+import { loadSampleReport } from "./load-report";
 import { reportFixture } from "./report.fixture";
 
 describe("pickAnswerToRework", () => {

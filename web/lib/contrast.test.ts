@@ -24,6 +24,13 @@ describe("design tokens", () => {
     ["ink", "paper-raised"],
     ["ink-muted", "paper"],
     ["ink-muted", "paper-raised"],
+    ["ink-muted", "panel"],
+    ["ink-muted", "card-lit"],
+    ["on-ink", "ink"],
+    ["on-ink-muted", "ink"],
+    ["accent", "paper-raised"],
+    ["success", "paper"],
+    ["danger", "paper-raised"],
     ["on-accent", "accent"],
     ["accent", "paper"],
     ["danger", "paper"],
@@ -33,5 +40,11 @@ describe("design tokens", () => {
     expect(tokens[fg], `missing --color-${fg}`).toBeDefined();
     expect(tokens[bg], `missing --color-${bg}`).toBeDefined();
     expect(contrastRatio(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("field borders on every surface are at least 3:1", () => {
+    for (const bg of ["paper", "panel", "paper-raised"]) {
+      expect(contrastRatio(tokens["field"], tokens[bg]), bg).toBeGreaterThanOrEqual(3);
+    }
   });
 });

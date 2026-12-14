@@ -52,7 +52,7 @@ const MorphingText = () => {
         AI Intelligence
       </Motion.span>
 
-      {/* Stage 1: HireOX.AI */}
+      {/* Stage 1: hireox */}
       <Motion.span
         initial={{ opacity: 0, filter: "blur(12px)", y: 35 }}
         animate={{

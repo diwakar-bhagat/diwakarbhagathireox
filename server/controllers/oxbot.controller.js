@@ -21,7 +21,7 @@ export const chatWithOxbot = async (req, res) => {
         const scores = recentInterviews.map((i) => i.score).join(", ");
 
         const systemPrompt = `
-You are OXbot, the embedded AI assistant of HireOX.AI.
+You are OXbot, the embedded AI assistant of hireox.
 
 User context:
 Route: ${context.route || "Unknown"}

@@ -95,9 +95,9 @@ function Auth({ isModel = false }) {
       `}>
                 <div className='flex items-center justify-center gap-3 mb-6'>
                     <div className='h-8 w-8 overflow-hidden rounded-lg bg-black text-white shadow-md shadow-black/20'>
-                        <img src={logo} alt="HireOX Logo" className="h-full w-full object-cover" />
+                        <img src={logo} alt="hireox Logo" className="h-full w-full object-cover" />
                     </div>
-                    <h2 className='font-semibold text-lg'>HireOX.AI</h2>
+                    <h2 className='font-semibold text-lg'>hireox</h2>
                 </div>
 
                 <h1 className='text-2xl md:text-3xl font-semibold text-center leading-snug mb-4'>

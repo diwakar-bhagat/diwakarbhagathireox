@@ -1,21 +1,49 @@
-/* The only place colours, fonts and radii are defined. Tailwind generates
-   utilities from these (text-ink, bg-paper, font-display, rounded-card). */
+/* The only place colours, fonts, sizes, radii and curves are defined. Tailwind
+   generates utilities from these (text-ink, bg-paper, text-hero, ease-ink).
+   Values come from hiregram's design. See ../../DESIGN.md. */
 @theme {
-  --color-ink: #17161a;
-  --color-ink-muted: #57534c;
-  --color-paper: #f6f3ec;
-  --color-paper-raised: #fffdf8;
-  --color-rule: #dcd5c8;
-  --color-accent: #a8361e;
-  --color-on-accent: #fffdf8;
-  --color-success: #23683f;
-  --color-warning: #8a5a00;
-  --color-danger: #a12a1c;
+  --color-ink: #f5f3ef;
+  --color-ink-muted: #969490;
+  --color-paper: #000000;
+  --color-panel: #0b0b0d;
+  --color-paper-raised: #131317;
+  --color-on-ink: #17161a;
+  --color-on-ink-muted: #57534c;
+  --color-rule: #232326;
+  --color-field: #6e6c69;
+  --color-steel: #d9d7d2;
+  --color-accent: #e8c184;
+  --color-on-accent: #17161a;
+  --color-success: #73ce95;
+  --color-warning: #e8c184;
+  --color-danger: #f2897c;
+  --color-card-lit: #1e1e23;
+  --color-card-deep: #050506;
 
-  --radius-card: 0.75rem;
+  --radius-card: 1.125rem;
+  --radius-field: 0.625rem;
+
+  --text-hero: clamp(2.5rem, 6.6vw, 6.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.04em;
+  --text-title: clamp(2.25rem, 5.6vw, 5.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-statement: clamp(2rem, 4.2vw, 3.75rem);
+  --text-statement--line-height: 1.08;
+  --text-statement--letter-spacing: -0.03em;
+  --text-lede: clamp(1rem, 1.35vw, 1.25rem);
+  --text-lede--line-height: 1.5;
+
+  --spacing-hero-coin: clamp(6rem, 17svh, 9rem);
+
+  --ease-ink: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-card: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --font-display: var(--font-newsreader), Georgia, serif;
-  --font-text: var(--font-plex-sans), ui-sans-serif, sans-serif;
+/* Apple's own faces, read from the visitor's device: the licence doesn't allow serving
+   them from a website. Other devices show their system font. */
+@theme {
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
 }

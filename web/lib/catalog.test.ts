@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROUNDS, getRound, INTERVIEW_FACTS, formatRoundFacts } from "./catalog";
+import { ROUNDS, getRound, INTERVIEW_FACTS, PASSES, formatRoundFacts } from "./catalog";
 
 const server = (path: string) => readFileSync(join(__dirname, "../../server", path), "utf8");
 
@@ -42,5 +42,18 @@ describe("catalog matches the server", () => {
     const match = server("services/entitlement.service.js").match(/FREE_INTERVIEWS_ON_SIGNUP\s*=\s*(\d+)/);
     expect(match, "FREE_INTERVIEWS_ON_SIGNUP not found").not.toBeNull();
     expect(Number(match![1])).toBe(INTERVIEW_FACTS.freeInterviews);
+  });
+
+  it("uses the pass names and prices from the server's entitlement service", () => {
+    const source = server("services/entitlement.service.js");
+    const found = [...source.matchAll(/(\w+): \{ amount: (\d+), durationMs: [^,]+, label: "([^"]+)" \}/g)];
+    expect(found.map(([, id, amount, name]) => ({ id, amount: Number(amount), name }))).toEqual(
+      PASSES.map(({ id, amount, name }) => ({ id, amount, name })),
+    );
+  });
+
+  it("uses the daily interview limit from the server's entitlement service", () => {
+    const match = server("services/entitlement.service.js").match(/DAILY_INTERVIEW_CAP\s*=\s*(\d+)/);
+    expect(Number(match![1])).toBe(INTERVIEW_FACTS.passInterviewsPerDay);
   });
 });

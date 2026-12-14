@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Logo } from "@/components/site/Logo";
 import { readColorTokens } from "@/lib/contrast";
 
-export const alt = "HireOX: practise the interview before it counts.";
+export const alt = "hireox: show your work before the interview.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,9 +24,12 @@ export default function Image() {
           color: c["ink"],
         }}
       >
-        <div style={{ fontSize: 40, fontWeight: 700 }}>HireOX</div>
-        <div style={{ fontSize: 84, lineHeight: 1.05, maxWidth: 960 }}>Practise the interview before it counts.</div>
-        <div style={{ width: 120, height: 8, background: c["accent"] }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 44, fontWeight: 700 }}>
+          <Logo size={84} metal={c["steel"]} hole={c["paper"]} />
+          hireox
+        </div>
+        <div style={{ fontSize: 84, lineHeight: 1.05, maxWidth: 960 }}>Show your work before the interview.</div>
+        <div style={{ fontSize: 32, color: c["ink-muted"] }}>Proof from your public code, with a link for every line</div>
       </div>
     ),
     size,

@@ -87,7 +87,7 @@ curl -X POST "https://<region>-<project-id>.cloudfunctions.net/sendNewsletterCam
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>" \
   -d '{
-    "subject": "New features on HireOX.AI",
+    "subject": "New features on hireox",
     "html": "<h1>Update</h1><p>We shipped new interview insights.</p>",
     "provider": "resend"
   }'
@@ -101,7 +101,7 @@ curl -X POST "https://<region>-<project-id>.cloudfunctions.net/queueNewsletterCa
   -H "Authorization: Bearer <NEWSLETTER_ADMIN_TOKEN>" \
   -d '{
     "subject": "Weekly newsletter",
-    "text": "Thanks for using HireOX.AI",
+    "text": "Thanks for using hireox",
     "provider": "resend"
   }'
 ```

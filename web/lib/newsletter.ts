@@ -5,7 +5,8 @@ const COLLECTION = "newsletter_subscribers";
 
 export function normalizeEmail(raw: string): string | null {
   const email = raw.trim().toLowerCase();
-  return /^\S+@\S+\.\S+$/.test(email) ? email : null;
+  // Same pattern and length as isValidEmail in the rules, so a save isn't refused after the form accepts it.
+  return email.length <= 254 && /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email) ? email : null;
 }
 
 export async function subscribeToNewsletter(

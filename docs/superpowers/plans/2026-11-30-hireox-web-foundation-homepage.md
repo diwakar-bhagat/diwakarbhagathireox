@@ -1,4 +1,4 @@
-# HireOX Web Foundation + Homepage Implementation Plan
+# hireox Web Foundation + Homepage Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -173,7 +173,7 @@ Exact catalog copy:
   - Drift guard, mode: read `../server/models/interview.model.js`; the `mode` enum (`/enum:\s*\[\s*"HR"\s*,\s*"Technical"\s*\]/`) exists, and `ROUNDS.map(r => r.mode)` equals `["HR", "Technical"]`.
   - Drift guard, timing: read `../server/controllers/interview.controller.js`; it contains `[60, 60, 90, 90, 120]` (5 entries; min 60, max 120 match `INTERVIEW_FACTS`).
   - Drift guard, free interviews: from `../server/models/user.model.js` read the `credits` default (100) and from the controller `CREDIT_COST_PER_INTERVIEW = 50`; `Math.floor(100 / 50)` equals `INTERVIEW_FACTS.freeInterviews`.
-  - `site.test.ts`: `footerColumns({})` titles are `["Rounds", "Product", "Company"]`; Rounds links are `/rounds/hr`, `/rounds/technical`; Product links are `Mock interviews → /interview`, `Pricing → /pricing`; Company is `[About → /about]` with no Contact; `footerColumns({ supportEmail: "help@x.in" })` Company adds `Contact → mailto:help@x.in`. `footerLegalLine({ year: 2026 })` equals `["© 2026 HireOX"]`; with both options, equals `["© 2026 HireOX", "<entity>", "<email>"]`.
+  - `site.test.ts`: `footerColumns({})` titles are `["Rounds", "Product", "Company"]`; Rounds links are `/rounds/hr`, `/rounds/technical`; Product links are `Mock interviews → /interview`, `Pricing → /pricing`; Company is `[About → /about]` with no Contact; `footerColumns({ supportEmail: "help@x.in" })` Company adds `Contact → mailto:help@x.in`. `footerLegalLine({ year: 2026 })` equals `["© 2026 hireox"]`; with both options, equals `["© 2026 hireox", "<entity>", "<email>"]`.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement** both files. Rounds column links are built from `ROUNDS`, never typed twice.
 - [ ] **Step 4: Run** → PASS.
@@ -193,11 +193,11 @@ Exact catalog copy:
 - Produces: `normalizeEmail(raw: string): string | null` (trim + lowercase; `null` if it fails `/^\S+@\S+\.\S+$/`) and `subscribeToNewsletter(email: string, source?: string): Promise<{ status: "subscribed" | "exists" }>`, same Firestore collection (`newsletter_subscribers`), document id and fields as `client/src/services/newsletter.js`, so `firebase/firestore.rules` keeps working unchanged.
 - `Footer` props: `{ supportEmail?: string; legalEntity?: string; year: number }`. `layout.tsx` passes `process.env.SUPPORT_EMAIL`, `process.env.LEGAL_ENTITY`, and the current year.
 
-- [ ] **Step 1: Write the failing tests.** `newsletter.test.ts`: `normalizeEmail("  A@B.co ")` → `"a@b.co"`, `normalizeEmail("nope")` → `null`. `Footer.test.tsx`: with no env props, there's no "Contact" link and no `mailto:`; the legal line text is `© 2026 HireOX`; with `supportEmail`, a `mailto:` link exists; every rendered `<a>` has a non-empty `href`.
+- [ ] **Step 1: Write the failing tests.** `newsletter.test.ts`: `normalizeEmail("  A@B.co ")` → `"a@b.co"`, `normalizeEmail("nope")` → `null`. `Footer.test.tsx`: with no env props, there's no "Contact" link and no `mailto:`; the legal line text is `© 2026 hireox`; with `supportEmail`, a `mailto:` link exists; every rendered `<a>` has a non-empty `href`.
 - [ ] **Step 2: Run** → FAIL.
 - [ ] **Step 3: Implement.**
-  - **Header:** wordmark `HireOX` → `/`; links `Rounds` → `/#rounds`, `Pricing` → `/pricing`, `Sign in` → `/auth`; primary button `Start a free interview` → `/interview`. Below 640px the links collapse into a disclosure menu, a `<button aria-expanded>`.
-  - **Footer:** brand block (`HireOX` + `Mock interviews with TARS, an AI interviewer that asks about your resume and scores every answer.`), the columns, the newsletter form, then the legal line.
+  - **Header:** wordmark `hireox` → `/`; links `Rounds` → `/#rounds`, `Pricing` → `/pricing`, `Sign in` → `/auth`; primary button `Start a free interview` → `/interview`. Below 640px the links collapse into a disclosure menu, a `<button aria-expanded>`.
+  - **Footer:** brand block (`hireox` + `Mock interviews with TARS, an AI interviewer that asks about your resume and scores every answer.`), the columns, the newsletter form, then the legal line.
   - **NewsletterForm** (client component): label `Get product updates by email`, button `Subscribe`. Messages: `You're subscribed.` / `This email is already subscribed.` / `Enter a valid email address.` / `Couldn't subscribe. Try again in a minute.` Log the real error with `console.error` and context.
 - [ ] **Step 4: Run** tests, lint, `check:slop` → PASS. Run `npm run dev` with a `.env.local`, subscribe a test address, and confirm the document appears in Firestore `newsletter_subscribers`.
 - [ ] **Step 5: Commit.** `feat(web): header, footer and newsletter`
@@ -208,7 +208,7 @@ Exact catalog copy:
 
 **Files:**
 - Create: `web/lib/report.ts`, `web/lib/report.test.ts`, `web/components/report/ReportSummary.tsx`, `web/components/report/ReportSummary.test.tsx`
-- Create (by a person with a HireOX account): `web/content/sample-report.json`
+- Create (by a person with a hireox account): `web/content/sample-report.json`
 
 **Interfaces:**
 - Produces in `report.ts`:
@@ -255,7 +255,7 @@ Exact copy:
   2. `It interviews you, out loud.` / `${INTERVIEW_FACTS.questionCount} questions, asked and answered by voice. Each one is written after your last answer, so a vague answer gets a sharper follow-up.`
   3. `It scores what you said.` / `Every answer is scored on structure, examples, depth, trade-offs and clarity, with written feedback on what to change.`
 - **Rounds** (`id="rounds"`): heading `Choose your round.` Line under it: `formatRoundFacts()`. One `RoundCard` per round. Each card shows `name`, `summary` and a `Start this round` link → `/interview`. The expanded panel shows a `What TARS does` list and `TARS might ask:` with the sample question.
-- **ReportWalk** (`id="report"`, rendered only when `report` is non-null): heading `Every interview ends with a report you can act on.` Caption: `A real report from a HireOX interview, shared with permission.` Then `<ReportSummary report={report} />`.
+- **ReportWalk** (`id="report"`, rendered only when `report` is non-null): heading `Every interview ends with a report you can act on.` Caption: `A real report from a hireox interview, shared with permission.` Then `<ReportSummary report={report} />`.
 - **Faq:** heading `Questions`. Use native `<details>`/`<summary>`.
   - `Do I need a microphone?` → `It helps. TARS asks out loud and listens in Chrome and Edge. In other browsers, or if you prefer, you can type your answers.`
   - `What does TARS ask about?` → `Your resume and the role you choose. If you add a job description, TARS also compares your resume with it and asks about the gaps.`
@@ -280,9 +280,9 @@ Exact copy:
 
 **Interfaces:**
 - Consumes: `ROUNDS`, `getRound`, `formatRoundFacts` (Task 4).
-- `rounds/[slug]/page.tsx`: `generateStaticParams()` from `ROUNDS`; `export const dynamicParams = false`; `generateMetadata` → title `${round.name} mock interview · HireOX`, description = `summary`. The page shows `name`, `summary`, `formatRoundFacts()`, the `What TARS does` list, the sample question, and `Start this round` → `/interview`.
-- `about/page.tsx`: heading `About HireOX`. Body: `HireOX is built by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.` Each name links to the LinkedIn URL in `client/src/components/Footer.jsx`, with tracking query strings removed.
-- Default metadata in `layout.tsx`: `metadataBase` from `NEXT_PUBLIC_SITE_URL`, title `HireOX · Mock interviews with TARS`, description `Practise interviews with TARS. It reads your resume, asks what a real panel would, and scores every answer.`
+- `rounds/[slug]/page.tsx`: `generateStaticParams()` from `ROUNDS`; `export const dynamicParams = false`; `generateMetadata` → title `${round.name} mock interview · hireox`, description = `summary`. The page shows `name`, `summary`, `formatRoundFacts()`, the `What TARS does` list, the sample question, and `Start this round` → `/interview`.
+- `about/page.tsx`: heading `About hireox`. Body: `hireox is built by Gautam Sharma, Vansh Harit, Garv Kathuria, Diwakar Bhagat and Karan Shakya.` Each name links to the LinkedIn URL in `client/src/components/Footer.jsx`, with tracking query strings removed.
+- Default metadata in `layout.tsx`: `metadataBase` from `NEXT_PUBLIC_SITE_URL`, title `hireox · Mock interviews with TARS`, description `Practise interviews with TARS. It reads your resume, asks what a real panel would, and scores every answer.`
 - `sitemap.ts` lists `/`, `/about`, and each `/rounds/<slug>`. `robots.ts` allows all and points to the sitemap. `opengraph-image.tsx` uses `next/og` with the wordmark and the hero `<h1>` text, in token colours (read hex from `tokens.css` via `readColorTokens`).
 - `not-found.tsx`: heading `This page doesn't exist.` and a link `Go to the homepage` → `/`.
 

@@ -101,7 +101,7 @@ const getActiveSubscribers = async () => {
 };
 
 const getFromEmail = () =>
-  process.env.NEWSLETTER_FROM_EMAIL || "HireOX.AI <newsletter@hireox.ai>";
+  process.env.NEWSLETTER_FROM_EMAIL || "hireox <newsletter@hireox.ai>";
 
 const getSendGridFrom = () => {
   const from = getFromEmail();

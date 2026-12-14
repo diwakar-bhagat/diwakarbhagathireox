@@ -1,8 +1,8 @@
-# HireOX Passes + Open Access Implementation Plan
+# hireox Passes + Open Access Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (chosen by the user) to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace credits with hiregram-style passes (2 free interviews, then Day/Week/Month passes), and let people use HireOX without signing in until they add their resume, a job description or a payment.
+**Goal:** Replace credits with hiregram-style passes (2 free interviews, then Day/Week/Month passes), and let people use hireox without signing in until they add their resume, a job description or a payment.
 
 **Architecture:** One pure module, `server/services/entitlement.service.js`, decides everything about passes (what a user may start, what an interview consumes, what a purchase grants). Controllers only load data, call it and save. The legacy client reads plans and the user's entitlement from the API and asks for sign-in in place (the existing `AuthModel`) at the moment it's needed, then carries on with what the user was doing.
 

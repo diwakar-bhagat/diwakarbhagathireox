@@ -1,4 +1,4 @@
-# HireOX rebuild — design
+# hireox rebuild — design
 
 Date: 2026-11-30 · Branch: `rebuild/nextjs` · Status: draft, awaiting your approval
 
@@ -8,7 +8,7 @@ hireox.in reads as generic AI output, and the stack works against it:
 
 - **The homepage is a feature grid with nothing behind it.** Ten equal cards with two-word headings ("AI Intelligence", "Credits System", "Confidence Detection: Basic tone and voice analysis insights") and no product shown.
 - **Nothing tells a story.** The visitor never sees what an interview feels like, or what the report looks like.
-- **Google and link previews see an empty page.** The site is a client-only Vite SPA, so crawlers get the 13-character string "HireOX.AI".
+- **Google and link previews see an empty page.** The site is a client-only Vite SPA, so crawlers get the 13-character string "hireox".
 - **A refresh kills the interview.** The room says "Your active interview data was lost upon refresh."
 - **The backend is one 2,517-line controller.** `server/controllers/interview.controller.js` does parsing, JD matching, planning, questioning, scoring and report building. It's hard to change one stage without breaking another.
 
@@ -119,10 +119,10 @@ Rules for every stage:
 
 **The interviewer is TARS.** One name across the homepage, the interview room, history and reports. TARS is also the robot in the film *Interstellar*: use the name only, never the film's look, lines or imagery.
 
-**Footer.** Same structure as hiregram's footer, with HireOX's own content:
-- Brand block: the HireOX wordmark and one line on what it does.
+**Footer.** Same structure as hiregram's footer, with hireox's own content:
+- Brand block: the hireox wordmark and one line on what it does.
 - Columns: **Rounds** (one link per round page) · **Product** (Mock interviews, Pricing) · **Company** (About, Contact) · **Legal** (Privacy, Terms, Sitemap).
-- Bottom line: © year HireOX · legal entity name · support email.
+- Bottom line: © year hireox · legal entity name · support email.
 - The team credits and the "Cooked by" line in today's footer move to the About page. The newsletter form stays only if you keep it (open question).
 
 **Design system.** Tokens live in one CSS file (`app/tokens.css`) and Tailwind reads them. Colour: near-black ink, warm paper, one accent, plus semantic success, warning and danger. Type: one display serif, one text sans, one mono. Spacing on a 4px scale. No gradient blobs, glass cards or glow. The specific values are the builder's call, within the rules in `CLAUDE.md`.
@@ -131,16 +131,16 @@ Rules for every stage:
 
 ## 7. Pricing: passes instead of credits
 
-The same model as hiregram's pricing; HireOX's own copy and prices.
+The same model as hiregram's pricing; hireox's own copy and prices.
 
 - **What's sold:** one-time, time-limited passes with unlimited interviews. No subscriptions, no auto-renewal.
 - **Tiers:** Day (24 h), Week (7 days), Month (30 days). Same features, different length. Prices are yours to set; the doc uses ₹99 / ₹499 / ₹999 as the working assumption.
 - **Free:** 2 free interviews on sign-up. They never expire, and they aren't used while a pass is active.
 - **Buying while a pass is active:** the new pass starts now and the old one ends, with a warning before payment. No stacking.
-- **What counts:** an interview counts only if it runs past a minimum length. A report needs a minimum length too. HireOX's thresholds get set from its 5-question format, not copied.
+- **What counts:** an interview counts only if it runs past a minimum length. A report needs a minimum length too. hireox's thresholds get set from its 5-question format, not copied.
 - **Refunds:** your policy (open question). An accidental duplicate charge is always refunded.
 - **Existing credit balances (my call):** converted to free interviews at 50 credits each, rounded down. Nobody loses what they paid for.
-- **Cost risk:** every interview costs HireOX OpenRouter calls, so "unlimited" needs a fair-use cap per 24 hours, stated on the pricing page. The number is yours to set.
+- **Cost risk:** every interview costs hireox OpenRouter calls, so "unlimited" needs a fair-use cap per 24 hours, stated on the pricing page. The number is yours to set.
 - **Server changes:** `user.model` gains `passType`, `passExpiresAt` and `freeInterviewsLeft`; `payment.controller` plans become passes; the interview-start check moves from "has 50 credits" to "has an active pass or a free interview". The pricing page reads plans from the API, never from a copy in the client.
 - **Page structure:** intro → three pass cards → "Every pass includes" → "How passes work" FAQ → support email.
 
@@ -173,7 +173,7 @@ Each phase ships on its own and leaves production working. Phases 1 and 2 run in
 - **Interview length stays fixed in V1.** 5 questions, time limits 60/60/90/90/120 s, as today. The Conduct "actions" (follow up, probe deeper, move on) decide *how the next question is written*, not how many there are. The timer and the report shape stay as they are (credits give way to passes, section 7), and the old Vite client keeps working against the API until cutover.
 - **Rubric fields are kept, not renamed.** The existing `score`, `correctness`, `communication`, `confidence` and the 7-part `evaluationRubric` stay. A new additive `evidence: [{ questionIndex, quote, reason }]` is stored per scored dimension.
 - **Old interviews get no backfill.** Reports for interviews completed before evidence tagging show their scores with a small label: "Recorded before answer links were added." No LLM backfill.
-- **An interview counts when it starts (2026-11-30, open for your review).** §7's "counts only past a minimum length" is not built: HireOX's AI costs are incurred when questions are generated at start, and refunding short sessions would let start-and-delete bypass the daily cap. A session that fails because of a server error is already refunded.
+- **An interview counts when it starts (2026-11-30, open for your review).** §7's "counts only past a minimum length" is not built: hireox's AI costs are incurred when questions are generated at start, and refunding short sessions would let start-and-delete bypass the daily cap. A session that fails because of a server error is already refunded.
 - **Timer on refresh.** The question in progress restarts its timer when the room reloads; answered questions stay answered. The existing 30-minute stale rule still abandons a session, and `?resume=1` still reactivates one.
 
 ## 12. Decisions and open items
@@ -181,7 +181,7 @@ Each phase ships on its own and leaves production working. Phases 1 and 2 run in
 **Decided by you**
 - Payment follows hiregram's model exactly (2026-11-30): 2 free interviews, then Day / Week / Month passes; passes aren't refunded.
 - Browsing is open; sign-in is asked for only when the user adds something of their own (resume, job description, payment), in place, without losing what they selected.
-- HireOX V1 is for candidates practising interviews. Employer-side hiring (jobs, sourcing, ATS) is out of scope.
+- hireox V1 is for candidates practising interviews. Employer-side hiring (jobs, sourcing, ATS) is out of scope.
 - The interviewer is TARS.
 - Pricing follows hiregram's pass model.
 - The footer follows hiregram's structure.

@@ -34,6 +34,34 @@ service cloud.firestore {
       allow list, update, delete: if false;
     }
 
+    // Requests from hireox.in/outbound-calls. Limits match web/lib/waitlist.ts.
+    // Visitors can only add one. Read them in the Firebase console.
+    match /call_waitlist/{entry} {
+      allow create: if request.resource.data.keys().hasOnly([
+          "email",
+          "company",
+          "useCase",
+          "countries",
+          "timing",
+          "status",
+          "createdAt"
+        ])
+        && isValidEmail(request.resource.data.email)
+        && request.resource.data.company is string
+        && request.resource.data.company.size() > 0
+        && request.resource.data.company.size() <= 120
+        && request.resource.data.useCase is string
+        && request.resource.data.useCase.size() > 0
+        && request.resource.data.useCase.size() <= 1000
+        && request.resource.data.countries is string
+        && request.resource.data.countries.size() <= 200
+        && request.resource.data.timing in ["now", "february"]
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt == request.time;
+
+      allow read, update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

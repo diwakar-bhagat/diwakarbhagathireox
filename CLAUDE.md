@@ -1,10 +1,14 @@
-# CLAUDE.md — HireOX
+# CLAUDE.md — hireox
 
-AI mock-interview platform. Candidates upload a resume, pick a role and round, talk to an AI interviewer by voice, and get a report where every score points at the answer it came from.
+Proof before the interview. Students enter their public GitHub, Codeforces, LeetCode and Stack Overflow names and get a report where every line has a link and is sorted by who checked it: another person, a judge, or only the author. Gaps lead to real work: assignments with checks, or open issues in other people's projects. Practice interviews with TARS, the AI interviewer, live at `/practice`.
+
+- The proof report, open work and assignments are in `web/lib/proof/`. The site, the command-line tool and the MCP server (`web/cli/`) all use that code; never write a second copy.
+- Never rank a person with one overall score. Show the evidence and who checked it.
 
 - `web/` Next.js App Router client (TypeScript), replacing `client/` (Vite, legacy, being retired).
 - `server/` Express + MongoDB API. Interview logic lives in `server/pipeline/` stages.
-- Design: `docs/superpowers/specs/2026-11-30-hireox-rebuild-design.md`.
+- Visual design: `DESIGN.md`. Read it before changing any screen.
+- Product design: `docs/superpowers/specs/2026-11-30-hireox-rebuild-design.md`.
 
 ---
 
@@ -20,7 +24,7 @@ A feature is done only when its UI, API integration, all data states (loading, e
 
 - Read the code you're replacing and everything that calls it. Never replace working functionality without knowing what depends on it.
 - Never assume a backend contract. Read the route, controller and model, or call the endpoint, before writing the client side of it.
-- Never copy a reference product blindly. Take a principle only when it fits what HireOX actually does.
+- Never copy a reference product blindly. Take a principle only when it fits what hireox actually does.
 
 ### Proof of work (applies to everything)
 
@@ -33,7 +37,7 @@ A feature is done only when its UI, API integration, all data states (loading, e
 
 **Banned**
 - Generic AI-dashboard layouts: a sidebar, four stat tiles and a chart, with no thought about what this user needs first.
-- Gradient blobs, glow, glassmorphism, `backdrop-blur` cards, animated gradient text. Any decorative effect needs a written reason.
+- Gradient blobs, glow, `backdrop-blur` cards, animated gradient text. Gradients live only in `web/app/effects.css`, where each block states its reason; `check:slop` rejects them anywhere else.
 - Buttons, links or menu items without a working action. If it isn't built, it isn't on screen.
 - Fake data anywhere a user can see it: invented metrics, made-up candidates or interviews, mock production records.
 - Grids of 3+ equal feature cards with an icon, a two-word title and one vague line.
@@ -56,10 +60,12 @@ A feature is done only when its UI, API integration, all data states (loading, e
 **Banned words and patterns:** "AI-powered", "revolutionary", "seamless", "unlock", "supercharge", "leverage", "next-level", "game-changer", "cutting-edge", "elevate", "empower", "effortless", "in today's fast-paced world", "Cooked by", rhetorical questions as headlines, exclamation marks in UI, Title Case Headlines.
 
 **Rules**
+- The name is always `hireox`, lowercase, even at the start of a sentence or in a title. `check:slop` rejects any other spelling.
 - Headlines are plain sentences that say what happens. "Every question comes from your resume", not "Intelligent Question Generation".
 - Numbers are real and sourced. A count on the site comes from the database or is not shown. No "10,000+", no "trusted by" without permission.
 - Testimonials only from real hireox users who agreed in writing to be quoted. None from other products, ever.
-- Never copy text, images, testimonials, logos or persona names from other sites, including the reference sites (hiregram.ai, litmushiring.com). Take principles, not material.
+- hiregram.ai is our sister company (confirmed by the project owner, 2026-12-14). Its design, components, motion and fonts may be used here directly; `DESIGN.md` records what we took. Its customers' testimonials, its user counts and ratings, its partner logos, and the names hiregram and Sara describe hiregram, not hireox, and never appear on this site.
+- Never copy text, images, testimonials, logos or persona names from any other site, including litmushiring.com.
 - Error messages say what happened and what to do next. "Your resume couldn't be read. Upload a text PDF under 5 MB." Not "Something went wrong."
 - Durations, prices and limits are exact: "20 min", "50 credits per interview".
 
