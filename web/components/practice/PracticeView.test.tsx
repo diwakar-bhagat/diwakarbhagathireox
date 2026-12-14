@@ -1,7 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { PracticeView } from "./PracticeView";
 import { reportFixture } from "@/lib/report.fixture";
+
+// What shows when interviews are open. closed.test.tsx covers the other state.
+vi.mock("@/lib/site", async (original) => ({ ...(await original<typeof import("@/lib/site")>()), INTERVIEWS_OPEN: true }));
 
 describe("PracticeView", () => {
   it("has exactly one h1", () => {

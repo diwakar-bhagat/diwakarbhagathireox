@@ -1,5 +1,5 @@
 import { INTERVIEW_FACTS } from "@/lib/catalog";
-import { LEGACY_ROUTES } from "@/lib/site";
+import { INTERVIEWS_OPEN, LEGACY_ROUTES } from "@/lib/site";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 import { textLink } from "@/components/ui/styles";
 
@@ -16,20 +16,21 @@ const ITEMS: FaqItem[] = [
     q: "How are answers scored?",
     a: "Each answer gets a score out of 10, ratings for structure, examples, depth, trade-offs and clarity, and written feedback. The report lists every question with its score.",
   },
-  {
-    q: "What does it cost?",
-    a: (
-      <>
-        {`Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free. After that, a Day, Week or Month pass gives you up to ${INTERVIEW_FACTS.passInterviewsPerDay} interviews a day. See `}
-        <a href={LEGACY_ROUTES.pricing} className={textLink}>
-          pricing
-        </a>
-        .
-      </>
-    ),
-  },
 ];
 
+const COST: FaqItem = {
+  q: "What does it cost?",
+  a: (
+    <>
+      {`Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free. After that, a Day, Week or Month pass gives you up to ${INTERVIEW_FACTS.passInterviewsPerDay} interviews a day. See `}
+      <a href={LEGACY_ROUTES.pricing} className={textLink}>
+        pricing
+      </a>
+      .
+    </>
+  ),
+};
+
 export function PracticeFaq() {
-  return <Faq items={ITEMS} />;
+  return <Faq items={INTERVIEWS_OPEN ? [...ITEMS, COST] : ITEMS} />;
 }

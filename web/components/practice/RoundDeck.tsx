@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useId, useState, type CSSProperties } from "react";
 import { Code, MessagesSquare } from "lucide-react";
 import { ROUNDS, formatRoundFacts, type Round } from "@/lib/catalog";
-import { LEGACY_ROUTES } from "@/lib/site";
-import { ButtonArrow } from "@/components/ui/ButtonArrow";
-import { primaryButton, textLink } from "@/components/ui/styles";
+import { textLink } from "@/components/ui/styles";
+import { StartInterview } from "./StartInterview";
 
 const GLYPH = { hr: MessagesSquare, technical: Code } as const;
 const along = (n: number) => ({ "--along": n }) as CSSProperties;
@@ -57,10 +56,7 @@ export function RoundDeck() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href={LEGACY_ROUTES.startInterview} className={primaryButton}>
-            Start this interview
-            <ButtonArrow />
-          </a>
+          <StartInterview>Start this interview</StartInterview>
           <Link href={`/rounds/${round.slug}`} className={`${textLink} py-3 text-sm`}>
             More about the {round.name}
           </Link>

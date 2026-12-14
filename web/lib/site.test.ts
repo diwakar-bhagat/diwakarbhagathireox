@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { footerColumns, footerLegalLine } from "./site";
+import { INTERVIEWS_OPEN, footerColumns, footerLegalLine } from "./site";
 
 describe("footerColumns", () => {
   it("has Proof, Practice and Company", () => {
@@ -10,8 +10,10 @@ describe("footerColumns", () => {
     expect(footerColumns({})[0].links.map((l) => l.href)).toEqual(["/proof", "/#assignments", "/open-work"]);
   });
 
-  it("links practice, every round page and pricing", () => {
-    expect(footerColumns({})[1].links.map((l) => l.href)).toEqual(["/practice", "/rounds/hr", "/rounds/technical", "/pricing"]);
+  it("links practice and every round page, and pricing only while interviews are open", () => {
+    expect(footerColumns({})[1].links.map((l) => l.href)).toEqual([
+      "/practice", "/rounds/hr", "/rounds/technical", ...(INTERVIEWS_OPEN ? ["/pricing"] : []),
+    ]);
   });
 
   it("omits Contact without a support email", () => {

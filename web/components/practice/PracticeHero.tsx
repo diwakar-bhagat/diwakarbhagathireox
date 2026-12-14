@@ -1,7 +1,7 @@
 import { INTERVIEW_FACTS } from "@/lib/catalog";
-import { LEGACY_ROUTES } from "@/lib/site";
-import { ButtonArrow } from "@/components/ui/ButtonArrow";
+import { INTERVIEWS_OPEN } from "@/lib/site";
 import { primaryButton, secondaryButton } from "@/components/ui/styles";
+import { StartInterview } from "./StartInterview";
 
 export function PracticeHero() {
   return (
@@ -15,15 +15,16 @@ export function PracticeHero() {
           TARS reads your resume, asks the questions a real panel would, and scores every answer against what you said.
         </p>
         <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={LEGACY_ROUTES.startInterview} className={primaryButton}>
-            Start a free interview
-            <ButtonArrow />
-          </a>
-          <a href="#report" className={secondaryButton}>
+          <StartInterview>Start a free interview</StartInterview>
+          <a href="#report" className={INTERVIEWS_OPEN ? secondaryButton : primaryButton}>
             See a report
           </a>
         </div>
-        <p className="mt-5 text-sm text-ink-muted">{`Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free.`}</p>
+        <p className="mt-5 text-sm text-ink-muted">
+          {INTERVIEWS_OPEN
+            ? `Your first ${INTERVIEW_FACTS.freeInterviews} interviews are free.`
+            : "New interviews are closed while we repair the server they run on."}
+        </p>
       </div>
     </section>
   );

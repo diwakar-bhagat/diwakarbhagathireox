@@ -1,4 +1,5 @@
 import type { ReportSummaryData } from "@/lib/report";
+import { INTERVIEWS_OPEN } from "@/lib/site";
 import { Orb } from "@/components/orb/Orb";
 import { PracticeHero } from "./PracticeHero";
 import { MeetTars } from "./MeetTars";
@@ -19,7 +20,7 @@ export function PracticeView({ report }: { report: ReportSummaryData | null }) {
         <InterviewAct />
         <Rounds />
         <ReportWalk report={report} />
-        <Pricing />
+        {INTERVIEWS_OPEN && <Pricing />}
         <PracticeFaq />
         <PracticeCta />
       </main>

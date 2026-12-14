@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RoundDeck } from "./RoundDeck";
@@ -6,6 +6,9 @@ import { ROUNDS } from "@/lib/catalog";
 
 const [hr, technical] = ROUNDS;
 const card = (name: RegExp) => screen.getByRole("button", { name });
+
+// What shows when interviews are open. closed.test.tsx covers the other state.
+vi.mock("@/lib/site", async (original) => ({ ...(await original<typeof import("@/lib/site")>()), INTERVIEWS_OPEN: true }));
 
 describe("RoundDeck", () => {
   it("starts with one round open, so its question is on screen", () => {

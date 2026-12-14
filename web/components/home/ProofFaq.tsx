@@ -1,3 +1,4 @@
+import { INTERVIEWS_OPEN } from "@/lib/site";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 const ITEMS: FaqItem[] = [
@@ -19,7 +20,7 @@ const ITEMS: FaqItem[] = [
   },
   {
     q: "What does it cost?",
-    a: "The report, the list of open work and the assignments are free. Practice interviews have their own prices.",
+    a: `The report, the list of open work and the assignments are free.${INTERVIEWS_OPEN ? " Practice interviews have their own prices." : ""}`,
   },
 ];
 

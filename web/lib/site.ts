@@ -8,6 +8,15 @@ export const LEGACY_ROUTES = {
   history: "/history",
 } as const;
 
+// Sign-in, interviews and passes run on the API in server/. While it can't answer, this stays false: their links are
+// gone and their addresses lead to /practice, which says so. Set it to true once /health on the API returns 200.
+export const INTERVIEWS_OPEN: boolean = false;
+
+const LEGACY_PATHS = Object.values(LEGACY_ROUTES);
+
+export const closedRedirects = () =>
+  INTERVIEWS_OPEN ? [] : LEGACY_PATHS.map((path) => ({ source: `${path}/:rest*`, destination: "/practice", permanent: false }));
+
 export type NavLink = { label: string; href: string };
 export type FooterColumn = { title: string; links: NavLink[] };
 
@@ -32,7 +41,7 @@ export function footerColumns(opts: { supportEmail?: string }): FooterColumn[] {
       links: [
         { label: "How it works", href: "/practice" },
         ...ROUNDS.map((r) => ({ label: r.name, href: `/rounds/${r.slug}` })),
-        { label: "Pricing", href: LEGACY_ROUTES.pricing },
+        ...(INTERVIEWS_OPEN ? [{ label: "Pricing", href: LEGACY_ROUTES.pricing }] : []),
       ],
     },
     { title: "Company", links: company },

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROUNDS, getRound, formatRoundFacts } from "@/lib/catalog";
-import { LEGACY_ROUTES } from "@/lib/site";
-import { ButtonArrow } from "@/components/ui/ButtonArrow";
-import { page, primaryButton } from "@/components/ui/styles";
+import { StartInterview } from "@/components/practice/StartInterview";
+import { page } from "@/components/ui/styles";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,10 +38,7 @@ export default async function RoundPage({ params }: Props) {
       <h2 className="mt-12 text-2xl">TARS might ask:</h2>
       <blockquote className="mt-4 text-3xl font-medium leading-snug tracking-tight">{round.sampleQuestion}</blockquote>
 
-      <a href={LEGACY_ROUTES.startInterview} className={`${primaryButton} mt-12`}>
-        Start an interview
-        <ButtonArrow />
-      </a>
+      <StartInterview className="mt-12">Start an interview</StartInterview>
     </main>
   );
 }

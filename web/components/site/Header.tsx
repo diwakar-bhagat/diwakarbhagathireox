@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { LEGACY_ROUTES, type NavLink } from "@/lib/site";
+import { INTERVIEWS_OPEN, LEGACY_ROUTES, type NavLink } from "@/lib/site";
 import { Coin } from "@/components/coin/Coin";
 import { primaryButton } from "@/components/ui/styles";
 
@@ -43,12 +43,14 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={LEGACY_ROUTES.signIn}
-            className="fx-press fx-glass inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium"
-          >
-            Sign in
-          </a>
+          {INTERVIEWS_OPEN && (
+            <a
+              href={LEGACY_ROUTES.signIn}
+              className="fx-press fx-glass inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium"
+            >
+              Sign in
+            </a>
+          )}
         </nav>
         <button
           ref={toggle}
@@ -64,7 +66,7 @@ export function Header() {
       </div>
       <nav id={menuId} aria-label="Main" hidden={!open} className="border-b border-rule px-5 pb-6 pt-1 md:hidden">
         <ul className="flex flex-col divide-y divide-rule">
-          {[...LINKS, { label: "Sign in", href: LEGACY_ROUTES.signIn }].map((link) => (
+          {(INTERVIEWS_OPEN ? [...LINKS, { label: "Sign in", href: LEGACY_ROUTES.signIn }] : LINKS).map((link) => (
             <li key={link.href}>
               <a href={link.href} className="block py-3.5 text-lg" onClick={() => setOpen(false)}>
                 {link.label}
