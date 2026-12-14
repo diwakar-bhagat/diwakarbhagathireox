@@ -59,7 +59,7 @@ With reduced motion the orb is still, headings don't move and every step still w
 
 Two rows of logos on the homepage, one each way: places to find work, and open-source Y Combinator projects. They replaced the written names at the owner's request. They're there to be opened, so every logo is a link: a place to its own page, a project to its open issues on GitHub. The name shows under a logo when it is pointed at or focused, and is always there for screen readers. The rows stop when pointed at, focused or paused, and stand still with reduced motion.
 
-- The marks belong to their owners and keep their own colours. They come from each project's GitHub picture or each place's site icon and sit in `web/public/logos` as 160px squares.
+- The marks belong to their owners. They are drawn white on black, so 25 brands read as one set and none looks like an accent colour. They come from each project's GitHub picture or each place's site icon and sit in `web/public/logos` as 160px squares.
 - They are not partners, and the line under the rows says so. Never move them next to words like "trusted by".
 
 ### The same speed on every screen
@@ -70,7 +70,7 @@ Screens draw 30 to 120 times a second, and a phone saving battery drops to 30. S
 - Anything drawn by CSS moves only `transform` and `opacity` on phones. The heading blur is for wide screens.
 - The orb draws fewer points when frames come late, then checks that it helped. On a 30 Hz screen it doesn't, so all the points come back.
 - Nothing off screen is drawn, and nothing at all in a hidden tab.
-- One switch, "Pause motion", stops the coin, the orb and the moving logos. It is in the first screen, under the moving logos and in the footer.
+- One switch, "Pause motion", stops the coin, the orb and the moving logos. It is in the first screen and in the footer, not beside the logos.
 
 ## What we did not take
 
@@ -86,7 +86,7 @@ The artwork is Nous Research's key art for Hermes Agent. The project owner confi
 - **Struck, not stuck on.** The face is sunk below a raised rim. For each pixel the shader follows your line of sight down to the carving, so near arms cover far ones as the coin turns. Every engraved line is its own small ridge. The edge is grooved.
 - **Shadow.** One lamp, low and to the left, that stays put. From each point the shader follows a line to the lamp, and whatever stands in the way throws its shadow. The shadows move as the coin turns, and soften the further they fall. A weaker light from the right keeps the coin clear of the black page.
 - **Shine.** The steel mirrors a studio with three softboxes (`studio.webp`, 3 KB, our own Blender render). Hollows are darker, like old silver.
-- **Turn.** Once in 15 seconds, the speed of bluorng's coin, about its own upright line, seen from a little above and tipped so that it crosses edge-on at a slant. Both faces come round. Source: `web/components/coin/orbit.ts`.
+- **Movement.** bluorng's, measured on 379 filmed frames of their coin. It leans 45 degrees and the viewer circles it, looking down 43 degrees, so on screen it tumbles: it faces you, rolls on to its side, thins to its edge and comes up again, once in 15 seconds. Its middle travels round an oval, 27% of its radius sideways and 18% up and down. Both faces carry the engraving; on this path you see one of them and the edge. Only the hero coin travels, because the small ones sit beside text. Source: `web/components/coin/orbit.ts`.
 - **Sizes.** 40px beside the name in the header, 36px in the footer, 96 to 208px in the hero (24% of the screen's height), large enough to see the carving. Coins under 50px, the badge and the icons show only the head, with the lines behind it smoothed away. Small coins also linger while a face is turned to you.
 - **By hand.** The hero coin can be dragged and thrown: it keeps the finger's speed, then settles back, turning the way it was thrown.
 - **Flat version.** Two stills of the same coin, taken by `npm run build:coin`. Shown before the steel one loads, without WebGL, in the badge, in the sharing picture and as the app icons.

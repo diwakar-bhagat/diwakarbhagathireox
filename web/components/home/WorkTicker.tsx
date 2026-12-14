@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MotionToggle } from "@/components/site/MotionToggle";
 import { usePaused } from "@/lib/motion";
 import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 import { secondaryButton, wrap } from "@/components/ui/styles";
@@ -57,8 +56,7 @@ export function WorkTicker() {
         <Link href="/open-work" className={secondaryButton}>
           See open issues
         </Link>
-        <MotionToggle />
-        <p className="text-sm text-ink-muted">None of them work with hireox. Each logo belongs to its owner and opens their own page.</p>
+        <p className="text-sm text-ink-muted">None of them are partners of hireox. Each logo belongs to its owner and opens their page.</p>
       </div>
     </section>
   );
